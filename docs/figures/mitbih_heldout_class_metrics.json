@@ -1,0 +1,242 @@
+{
+  "scope": "Reference annotation-centered classification; not detected-peak, event, clinical or end-to-end performance",
+  "run": "data/research/mitbih-seed42-cnn12-atomic",
+  "source_evaluation_sha256": "3ba7bfa0304e81a67ae41c4470845a49cb2e50d118b20927b8fd17f26aac80a2",
+  "split_manifest_sha256": "7c92c2d67712b878efd8440aa52aec8d0f16ebe54c597712ec1bee5e725a6882",
+  "labels": [
+    "N",
+    "S",
+    "V",
+    "F",
+    "Q"
+  ],
+  "backends": {
+    "fp32": {
+      "accuracy": 0.9575965188408481,
+      "macro_f1": 0.3639485997822983,
+      "weighted_f1": 0.9504574976283124,
+      "per_class": {
+        "N": {
+          "support": 9675,
+          "precision": 0.9631368631368631,
+          "recall": 0.996485788113695,
+          "f1": 0.9795275590551181
+        },
+        "S": {
+          "support": 181,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "V": {
+          "support": 939,
+          "precision": 0.9590163934426229,
+          "recall": 0.7476038338658147,
+          "f1": 0.8402154398563735
+        },
+        "F": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Q": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          9641,
+          2,
+          3,
+          29,
+          0
+        ],
+        [
+          148,
+          0,
+          25,
+          8,
+          0
+        ],
+        [
+          217,
+          0,
+          702,
+          20,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sha256": "53d014d2579ce73b8a839c3cd08c86d1e07fbec873fffb6d102ca7d30c69e70d",
+      "size_bytes": 39084
+    },
+    "int8": {
+      "accuracy": 0.9577816868808444,
+      "macro_f1": 0.36382090060610117,
+      "weighted_f1": 0.9504472712711588,
+      "per_class": {
+        "N": {
+          "support": 9675,
+          "precision": 0.9629555666500249,
+          "recall": 0.996795865633075,
+          "f1": 0.9795835449466735
+        },
+        "S": {
+          "support": 181,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "V": {
+          "support": 939,
+          "precision": 0.9589603283173734,
+          "recall": 0.7465388711395101,
+          "f1": 0.8395209580838323
+        },
+        "F": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Q": {
+          "support": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          9644,
+          1,
+          3,
+          27,
+          0
+        ],
+        [
+          148,
+          0,
+          25,
+          8,
+          0
+        ],
+        [
+          219,
+          0,
+          701,
+          19,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sha256": "e9477f84f9e47347f187fabb0d4986386399283a1c2a42176ad96c6faf919535",
+      "size_bytes": 19543
+    },
+    "heuristic_fallback": {
+      "accuracy": 0.8945468012221091,
+      "macro_f1": 0.2564650435060211,
+      "weighted_f1": 0.8904120286325157,
+      "per_class": {
+        "N": {
+          "support": 9675,
+          "precision": 0.9779141104294479,
+          "recall": 0.9885271317829457,
+          "f1": 0.9831919814957595
+        },
+        "S": {
+          "support": 181,
+          "precision": 0.16621983914209115,
+          "recall": 0.3425414364640884,
+          "f1": 0.22382671480144406
+        },
+        "V": {
+          "support": 939,
+          "precision": 0.6538461538461539,
+          "recall": 0.0362087326943557,
+          "f1": 0.0686175580221998
+        },
+        "F": {
+          "support": 4,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "Q": {
+          "support": 2,
+          "precision": 0.003355704697986577,
+          "recall": 1.0,
+          "f1": 0.006688963210702341
+        }
+      },
+      "confusion_matrix": [
+        [
+          9564,
+          93,
+          6,
+          0,
+          12
+        ],
+        [
+          103,
+          62,
+          12,
+          0,
+          4
+        ],
+        [
+          110,
+          218,
+          34,
+          0,
+          577
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    }
+  },
+  "figure_sha256": "d6b88b17bb7d82156d8d0873cdb39cc5fbacdfaf95af86fd9b2aa6ecb720336c"
+}

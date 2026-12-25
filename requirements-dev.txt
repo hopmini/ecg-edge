@@ -1,0 +1,5 @@
+-r requirements.txt
+# Regression checks and ECG PDF verification only.
+pytest>=8.3.3
+pypdf==7.4.2
+pypdfium2==5.16.0

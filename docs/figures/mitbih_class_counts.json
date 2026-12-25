@@ -1,0 +1,493 @@
+{
+  "kind": "descriptive_raw_annotation_counts_not_model_evaluation",
+  "dataset": "MIT-BIH Arrhythmia Database",
+  "version": "1.0.0",
+  "source": "https://physionet.org/content/mitdb/1.0.0/",
+  "source_manifest_sha256": "cbf2948f2e4fc32ea0d1c42cfd6e4d45b2bf2438180bdcc6dc3c1911efc9cc59",
+  "excluded_paced_records": [
+    "102",
+    "104",
+    "107",
+    "217"
+  ],
+  "records": 44,
+  "patient_groups": 43,
+  "mapping": {
+    "N": 0,
+    "L": 0,
+    "R": 0,
+    "e": 0,
+    "j": 0,
+    "A": 1,
+    "a": 1,
+    "J": 1,
+    "S": 1,
+    "V": 2,
+    "E": 2,
+    "F": 3,
+    "/": 4,
+    "f": 4,
+    "Q": 4
+  },
+  "class_counts": {
+    "N": 90125,
+    "S": 2781,
+    "V": 7009,
+    "F": 803,
+    "Q": 15
+  },
+  "total_mapped": 100733,
+  "unmapped_annotation_symbols": {
+    "!": 472,
+    "\"": 437,
+    "+": 1173,
+    "[": 6,
+    "]": 6,
+    "x": 193,
+    "|": 131,
+    "~": 573
+  },
+  "by_record": {
+    "100": {
+      "patient_group": "100",
+      "mapped_counts": {
+        "N": 2239,
+        "S": 33,
+        "V": 1,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "101": {
+      "patient_group": "101",
+      "mapped_counts": {
+        "N": 1860,
+        "S": 3,
+        "V": 0,
+        "F": 0,
+        "Q": 2
+      }
+    },
+    "103": {
+      "patient_group": "103",
+      "mapped_counts": {
+        "N": 2082,
+        "S": 2,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "105": {
+      "patient_group": "105",
+      "mapped_counts": {
+        "N": 2526,
+        "S": 0,
+        "V": 41,
+        "F": 0,
+        "Q": 5
+      }
+    },
+    "106": {
+      "patient_group": "106",
+      "mapped_counts": {
+        "N": 1507,
+        "S": 0,
+        "V": 520,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "108": {
+      "patient_group": "108",
+      "mapped_counts": {
+        "N": 1740,
+        "S": 4,
+        "V": 17,
+        "F": 2,
+        "Q": 0
+      }
+    },
+    "109": {
+      "patient_group": "109",
+      "mapped_counts": {
+        "N": 2492,
+        "S": 0,
+        "V": 38,
+        "F": 2,
+        "Q": 0
+      }
+    },
+    "111": {
+      "patient_group": "111",
+      "mapped_counts": {
+        "N": 2123,
+        "S": 0,
+        "V": 1,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "112": {
+      "patient_group": "112",
+      "mapped_counts": {
+        "N": 2537,
+        "S": 2,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "113": {
+      "patient_group": "113",
+      "mapped_counts": {
+        "N": 1789,
+        "S": 6,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "114": {
+      "patient_group": "114",
+      "mapped_counts": {
+        "N": 1820,
+        "S": 12,
+        "V": 43,
+        "F": 4,
+        "Q": 0
+      }
+    },
+    "115": {
+      "patient_group": "115",
+      "mapped_counts": {
+        "N": 1953,
+        "S": 0,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "116": {
+      "patient_group": "116",
+      "mapped_counts": {
+        "N": 2302,
+        "S": 1,
+        "V": 109,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "117": {
+      "patient_group": "117",
+      "mapped_counts": {
+        "N": 1534,
+        "S": 1,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "118": {
+      "patient_group": "118",
+      "mapped_counts": {
+        "N": 2166,
+        "S": 96,
+        "V": 16,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "119": {
+      "patient_group": "119",
+      "mapped_counts": {
+        "N": 1543,
+        "S": 0,
+        "V": 444,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "121": {
+      "patient_group": "121",
+      "mapped_counts": {
+        "N": 1861,
+        "S": 1,
+        "V": 1,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "122": {
+      "patient_group": "122",
+      "mapped_counts": {
+        "N": 2476,
+        "S": 0,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "123": {
+      "patient_group": "123",
+      "mapped_counts": {
+        "N": 1515,
+        "S": 0,
+        "V": 3,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "124": {
+      "patient_group": "124",
+      "mapped_counts": {
+        "N": 1536,
+        "S": 31,
+        "V": 47,
+        "F": 5,
+        "Q": 0
+      }
+    },
+    "200": {
+      "patient_group": "200",
+      "mapped_counts": {
+        "N": 1743,
+        "S": 30,
+        "V": 826,
+        "F": 2,
+        "Q": 0
+      }
+    },
+    "201": {
+      "patient_group": "201_202",
+      "mapped_counts": {
+        "N": 1635,
+        "S": 128,
+        "V": 198,
+        "F": 2,
+        "Q": 0
+      }
+    },
+    "202": {
+      "patient_group": "201_202",
+      "mapped_counts": {
+        "N": 2061,
+        "S": 55,
+        "V": 19,
+        "F": 1,
+        "Q": 0
+      }
+    },
+    "203": {
+      "patient_group": "203",
+      "mapped_counts": {
+        "N": 2529,
+        "S": 2,
+        "V": 444,
+        "F": 1,
+        "Q": 4
+      }
+    },
+    "205": {
+      "patient_group": "205",
+      "mapped_counts": {
+        "N": 2571,
+        "S": 3,
+        "V": 71,
+        "F": 11,
+        "Q": 0
+      }
+    },
+    "207": {
+      "patient_group": "207",
+      "mapped_counts": {
+        "N": 1543,
+        "S": 107,
+        "V": 210,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "208": {
+      "patient_group": "208",
+      "mapped_counts": {
+        "N": 1586,
+        "S": 2,
+        "V": 992,
+        "F": 373,
+        "Q": 2
+      }
+    },
+    "209": {
+      "patient_group": "209",
+      "mapped_counts": {
+        "N": 2621,
+        "S": 383,
+        "V": 1,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "210": {
+      "patient_group": "210",
+      "mapped_counts": {
+        "N": 2423,
+        "S": 22,
+        "V": 195,
+        "F": 10,
+        "Q": 0
+      }
+    },
+    "212": {
+      "patient_group": "212",
+      "mapped_counts": {
+        "N": 2748,
+        "S": 0,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "213": {
+      "patient_group": "213",
+      "mapped_counts": {
+        "N": 2641,
+        "S": 28,
+        "V": 220,
+        "F": 362,
+        "Q": 0
+      }
+    },
+    "214": {
+      "patient_group": "214",
+      "mapped_counts": {
+        "N": 2003,
+        "S": 0,
+        "V": 256,
+        "F": 1,
+        "Q": 2
+      }
+    },
+    "215": {
+      "patient_group": "215",
+      "mapped_counts": {
+        "N": 3195,
+        "S": 3,
+        "V": 164,
+        "F": 1,
+        "Q": 0
+      }
+    },
+    "219": {
+      "patient_group": "219",
+      "mapped_counts": {
+        "N": 2082,
+        "S": 7,
+        "V": 64,
+        "F": 1,
+        "Q": 0
+      }
+    },
+    "220": {
+      "patient_group": "220",
+      "mapped_counts": {
+        "N": 1954,
+        "S": 94,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "221": {
+      "patient_group": "221",
+      "mapped_counts": {
+        "N": 2031,
+        "S": 0,
+        "V": 396,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "222": {
+      "patient_group": "222",
+      "mapped_counts": {
+        "N": 2274,
+        "S": 209,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "223": {
+      "patient_group": "223",
+      "mapped_counts": {
+        "N": 2045,
+        "S": 73,
+        "V": 473,
+        "F": 14,
+        "Q": 0
+      }
+    },
+    "228": {
+      "patient_group": "228",
+      "mapped_counts": {
+        "N": 1688,
+        "S": 3,
+        "V": 362,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "230": {
+      "patient_group": "230",
+      "mapped_counts": {
+        "N": 2255,
+        "S": 0,
+        "V": 1,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "231": {
+      "patient_group": "231",
+      "mapped_counts": {
+        "N": 1568,
+        "S": 1,
+        "V": 2,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "232": {
+      "patient_group": "232",
+      "mapped_counts": {
+        "N": 398,
+        "S": 1382,
+        "V": 0,
+        "F": 0,
+        "Q": 0
+      }
+    },
+    "233": {
+      "patient_group": "233",
+      "mapped_counts": {
+        "N": 2230,
+        "S": 7,
+        "V": 831,
+        "F": 11,
+        "Q": 0
+      }
+    },
+    "234": {
+      "patient_group": "234",
+      "mapped_counts": {
+        "N": 2700,
+        "S": 50,
+        "V": 3,
+        "F": 0,
+        "Q": 0
+      }
+    }
+  },
+  "note": "Raw annotations before filtering, window-boundary exclusion or train/validation/test allocation; not model metrics."
+}

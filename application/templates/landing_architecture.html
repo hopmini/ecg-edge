@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% set show_navbar = true %}
+{% set show_footer = true %}
+
+{% block title %}Kiến trúc 3 tầng Edge-Cloud — ECG Edge Cloud{% endblock %}
+{% block meta_description %}Kiến trúc 3 tầng Wearable, Edge Node và Cloud API cùng ma trận trạng thái dữ liệu, hướng dẫn sử dụng và FAQ kỹ thuật.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/landing.css">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero-header">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-line" aria-hidden="true"></span>
+      <span data-i18n="arch.eyebrow">Kiến trúc phân tán & tính xác thực dữ liệu</span>
+    </div>
+    <h1 data-i18n="arch.title">Kiến trúc 3 tầng: Wearable, Edge Node và Cloud</h1>
+    <p data-i18n="arch.lead">
+      Tách biệt thu thập tín hiệu 360 Hz, tiền xử lý và suy luận ONNX tại nút biên kèm bộ đệm SQLite bền vững, đồng bộ về Cloud API có phân quyền RBAC.
+    </p>
+  </div>
+</section>
+
+<!-- 3-Tier Edge-Cloud Diagram -->
+<section class="landing-section landing-section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="arch.diagram_title">Sơ đồ luồng dữ liệu 3 tầng</h2>
+      <p class="section-lead" data-i18n="arch.diagram_lead">
+        Mỗi tầng chịu trách nhiệm rõ ràng để giảm tải đường truyền WAN và giữ nguyên thông tin sự kiện khi kết nối gián đoạn.
+      </p>
+    </div>
+
+    <div class="arch-diagram-grid">
+      <article class="arch-tier-card">
+        <span class="arch-tier-badge"><span class="icon-slot" data-icon="radio" data-icon-size="14"></span><span>Tier 1 · Wearable</span></span>
+        <h3 data-i18n="arch.t1_title">Cảm biến AD8232 / Luồng MIT-BIH</h3>
+        <p class="muted text-sm" data-i18n="arch.t1_desc">
+          Thu nhận tín hiệu Lead II ở tần số 360 Hz theo cửa sổ trượt 3 giây (1.080 mẫu/cửa sổ), kiểm tra bong điện cực LO+/LO- và gắn nhãn nguồn tín hiệu.
+        </p>
+        <ul class="arch-specs-list">
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t1_s1">Tốc độ lấy mẫu 360 Hz, đơn vị mV</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t1_s2">Phân biệt nguồn synthetic và mitbih</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t1_s3">Gửi gói qua Redis Streams / MQTT</span></li>
+        </ul>
+      </article>
+
+      <article class="arch-tier-card">
+        <span class="arch-tier-badge"><span class="icon-slot" data-icon="cpu" data-icon-size="14"></span><span>Tier 2 · Edge Node</span></span>
+        <h3 data-i18n="arch.t2_title">Xử lý biên Python, ONNX & SQLite Outbox</h3>
+        <p class="muted text-sm" data-i18n="arch.t2_desc">
+          Lọc Bandpass 0.5–40 Hz + Notch 50 Hz, tính chỉ số chất lượng SQI, phát hiện đỉnh R, suy luận 1D-CNN ONNX và lưu đệm SQLite khi mất WAN.
+        </p>
+        <ul class="arch-specs-list">
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t2_s1">SQI Gate chặn cảnh báo giả do nhiễu chuyển động</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t2_s2">Chuyển chế độ Edge / Cloud-only & OTA model</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t2_s3">Store-and-forward tự đồng bộ khi có mạng</span></li>
+        </ul>
+      </article>
+
+      <article class="arch-tier-card">
+        <span class="arch-tier-badge"><span class="icon-slot" data-icon="server" data-icon-size="14"></span><span>Tier 3 · Cloud Platform</span></span>
+        <h3 data-i18n="arch.t3_title">FastAPI, PostgreSQL 16, Redis & WebSocket</h3>
+        <p class="muted text-sm" data-i18n="arch.t3_desc">Cloud lưu ECG, cảnh báo và phiên đo; xác thực, phân quyền theo người đeo và cập nhật giám sát qua WebSocket.</p>
+        <ul class="arch-specs-list">
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t3_s1">Quyền trên từng người đeo và phiên ECG</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t3_s2">Đoạn sóng lưu chuẩn .f32 kèm báo cáo PDF/CSV</span></li>
+          <li><span class="icon-slot" data-icon="check" data-icon-size="15"></span><span data-i18n="arch.t3_s3">Audit không tiết lộ tín hiệu hay dữ liệu riêng tư</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Data Freshness & Truthfulness Matrix -->
+<section class="landing-section landing-section--subtle">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="arch.matrix_title">Ma trận trạng thái tín hiệu & tính trung thực dữ liệu</h2>
+      <p class="section-lead" data-i18n="arch.matrix_lead">
+        Hệ thống không hiển thị số liệu giả khi thiếu phiên đo. API triage trả về chính xác 6 trạng thái để bác sĩ và người bệnh nhận biết độ tin cậy.
+      </p>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="arch.col_state">Mã trạng thái</th>
+            <th data-i18n="arch.col_badge">Hiển thị</th>
+            <th data-i18n="arch.col_meaning">Ý nghĩa kỹ thuật</th>
+            <th data-i18n="arch.col_action">Hành vi giao diện</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">measurement_available</td>
+            <td><span class="badge badge-measurement_available" data-i18n="status.measurement_available">Có tín hiệu đo</span></td>
+            <td data-i18n="arch.m_avail_desc">Phiên đo đang hoạt động và có mẫu trong cửa sổ tươi 30 giây.</td>
+            <td data-i18n="arch.m_avail_act">Hiển thị BPM, SQI, nhãn nhịp và đồ thị trực tiếp.</td>
+          </tr>
+          <tr>
+            <td class="mono">stale</td>
+            <td><span class="badge badge-stale" data-i18n="status.stale">Dữ liệu cũ</span></td>
+            <td data-i18n="arch.m_stale_desc">Mẫu cuối vượt ngưỡng tươi 30 giây (đứt kết nối hoặc chờ đồng bộ).</td>
+            <td data-i18n="arch.m_stale_act">Đánh dấu cảnh báo độ trễ, giữ timestamp gốc occurred_at.</td>
+          </tr>
+          <tr>
+            <td class="mono">poor_signal</td>
+            <td><span class="badge badge-poor_signal" data-i18n="status.poor_signal">Tín hiệu yếu</span></td>
+            <td data-i18n="arch.m_poor_desc">SQI thấp hoặc tuột điện cực (lead-off), nhiễu vượt ngưỡng phân tích.</td>
+            <td data-i18n="arch.m_poor_act">Cảnh báo kiểm tra điện cực, không suy diễn bệnh lý sai.</td>
+          </tr>
+          <tr>
+            <td class="mono">no_active_session</td>
+            <td><span class="badge badge-no_active_session" data-i18n="status.no_active_session">Chưa có phiên đo</span></td>
+            <td data-i18n="arch.m_nosess_desc">Người bệnh chưa được gắn thiết bị wearable hoặc phiên đã dừng.</td>
+            <td data-i18n="arch.m_nosess_act">Hiển thị trạng thái chờ cấp phát thiết bị từ bác sĩ.</td>
+          </tr>
+          <tr>
+            <td class="mono">no_data</td>
+            <td><span class="badge badge-no_data" data-i18n="status.no_data">Chưa có dữ liệu</span></td>
+            <td data-i18n="arch.m_nodata_desc">Chưa có bản ghi cảnh báo hoặc metric nào.</td>
+            <td data-i18n="arch.m_nodata_act">Hiển thị "--" thay cho số liệu rỗng, không tự điền giá trị mặc định.</td>
+          </tr>
+          <tr>
+            <td class="mono">clock_skew</td>
+            <td><span class="badge badge-warn" data-i18n="status.clock_skew">Lệch đồng hồ</span></td>
+            <td data-i18n="arch.m_skew_desc">Mốc thời gian thiết bị (occurred_at) lệch bất thường so với máy chủ (received_at).</td>
+            <td data-i18n="arch.m_skew_act">Gắn cờ sai lệch thời gian để đối soát đồng bộ NTP ở Edge Node.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 3-Step Onboarding Guide -->
+<section class="landing-section landing-section--white">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="arch.guide_title">Hướng dẫn sử dụng theo 3 bước</h2>
+      <p class="section-lead" data-i18n="arch.guide_lead">Liên kết người đeo với thiết bị và phiên đo, theo dõi xử lý tại Edge và xác nhận cảnh báo.</p>
+    </div>
+
+    <div class="workflow-grid">
+      <div class="workflow-step">
+        <div class="workflow-step-head">
+          <span class="workflow-step-num">01</span>
+          <span class="workflow-step-icon"><span class="icon-slot" data-icon="user-plus" data-icon-size="18"></span></span>
+        </div>
+        <h3 data-i18n="arch.g1_title">Đăng nhập cổng điều khiển</h3>
+        <p class="muted text-sm" data-i18n="arch.g1_desc">Đăng nhập admin demo có grant monitor trên hồ sơ synthetic.</p>
+      </div>
+
+      <div class="workflow-step">
+        <div class="workflow-step-head">
+          <span class="workflow-step-num">02</span>
+          <span class="workflow-step-icon"><span class="icon-slot" data-icon="calendar" data-icon-size="18"></span></span>
+        </div>
+        <h3 data-i18n="arch.g2_title">Gắn thiết bị & mở phiên đo</h3>
+        <p class="muted text-sm" data-i18n="arch.g2_desc">Quản trị cấp quyền monitor cho tài khoản giám sát trên người đeo. Sau đó mở Thiết bị & phiên đo, chọn người đeo và thiết bị còn trống để mở phiên ECG.</p>
+      </div>
+
+      <div class="workflow-step">
+        <div class="workflow-step-head">
+          <span class="workflow-step-num">03</span>
+          <span class="workflow-step-icon"><span class="icon-slot" data-icon="activity" data-icon-size="18"></span></span>
+        </div>
+        <h3 data-i18n="arch.g3_title">Kiểm tra ECG & xác nhận cảnh báo</h3>
+        <p class="muted text-sm" data-i18n="arch.g3_desc">Đối chiếu nguồn dữ liệu, SQI, thời điểm lấy mẫu và đoạn ECG; ACK/Resolve cảnh báo, kiểm tra đồng bộ khi mất/kết nối lại mạng.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section landing-section--subtle">
+  <div class="container">
+    <h2 class="section-title" data-i18n="arch.faq_title">Câu hỏi thường gặp về kỹ thuật</h2>
+    <div class="form-stack">
+      <details class="card"><summary data-i18n="arch.faq1_q"></summary><p data-i18n="arch.faq1_a"></p></details>
+      <details class="card"><summary data-i18n="arch.faq2_q"></summary><p data-i18n="arch.faq2_a"></p></details>
+      <details class="card"><summary data-i18n="arch.faq3_q"></summary><p data-i18n="arch.faq3_a"></p></details>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/landing.js"></script>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% set show_navbar = true %}
+{% set show_footer = true %}
+
+{% block title %}Đăng nhập — ECG Edge Cloud{% endblock %}
+{% block meta_description %}Đăng nhập cổng giám sát ECG Edge Cloud dành cho người vận hành hệ thống nghiên cứu.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/landing.css">
+{% endblock %}
+
+{% block content %}
+<section class="auth-page-wrap">
+  <div class="auth-card">
+    <div class="auth-card-head">
+      <div class="auth-card-brand">
+        <span class="icon-slot" data-icon="heart-pulse" data-icon-size="18"></span>
+        <span>ECG Edge Cloud</span>
+      </div>
+      <h1 data-i18n="auth.login_title">Đăng nhập hệ thống</h1>
+      <p data-i18n="auth.login_sub">Truy cập tín hiệu ECG, cảnh báo và vận hành Edge theo quyền được cấp.</p>
+    </div>
+
+    <div id="auth-login-notice" class="notice-banner ok hidden" role="status"></div>
+    <div id="auth-login-error" class="notice-banner danger hidden" role="alert"></div>
+
+    <form id="auth-login-form" class="form-stack">
+      <div class="form-field">
+        <label class="form-label" for="login-username" data-i18n="auth.username">Tên đăng nhập</label>
+        <input
+          id="login-username"
+          name="username"
+          type="text"
+          class="input"
+          autocomplete="username"
+          required
+          data-i18n-placeholder="auth.username_ph"
+          placeholder="Nhập tên đăng nhập..."
+        >
+      </div>
+
+      <div class="form-field">
+        <label class="form-label" for="login-password" data-i18n="auth.password">Mật khẩu</label>
+        <div class="input-password-wrap">
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            class="input"
+            autocomplete="current-password"
+            required
+            data-i18n-placeholder="auth.password_ph"
+            placeholder="Nhập mật khẩu..."
+          >
+          <button
+            type="button"
+            class="input-password-toggle"
+            data-toggle-password="login-password"
+            data-i18n-aria="common.show_password"
+            aria-label="Hiện mật khẩu"
+          >
+            <span class="icon-slot" data-icon="eye" data-icon-size="16"></span>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="auth-login-submit" class="btn btn-accent btn-lg" data-i18n="auth.login_submit">
+        Đăng nhập
+      </button>
+    </form>
+
+    <div class="demo-box">
+      <span class="text-xs muted" data-i18n="auth.demo_title">Đăng nhập nhanh tài khoản thử nghiệm (môi trường demo):</span>
+      <div class="demo-btn-grid">
+        <button type="button" class="btn btn-outline btn-sm" data-demo-user="admin">
+          <span class="icon-slot" data-icon="shield-check" data-icon-size="15"></span>
+          <span>admin</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="auth-card-footer">
+      <a href="/" data-i18n="common.back_home">Về trang chủ</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/auth.js"></script>
+{% endblock %}

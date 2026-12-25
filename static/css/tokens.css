@@ -1,0 +1,97 @@
+/* ECG Edge Cloud — Design Tokens (WCAG AA + 4px Grid) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/static/fonts/inter/InterVariable.woff2") format("woff2");
+}
+:root {
+  /* Core Brand & Action Colors */
+  --color-primary: #0E7490;
+  --color-primary-bright: #0891B2;
+  --color-primary-hover: #0B5E75;
+  --color-primary-soft: #E0F2FE;
+  --color-secondary: #22D3EE;
+
+  --color-accent: #047857;
+  --color-accent-bright: #059669;
+  --color-accent-hover: #065F46;
+
+  /* Surfaces & Neutrals */
+  --color-bg-landing: #ECFEFF;
+  --color-bg-app: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-muted: #E8F1F6;
+
+  /* Ink / Text */
+  --color-fg: #0F172A;
+  --color-fg-brand: #164E63;
+  --color-muted: #475569;
+  --color-on-primary: #FFFFFF;
+  --color-on-accent: #FFFFFF;
+
+  /* Borders */
+  --color-border: rgba(15, 23, 42, 0.10);
+  --color-border-strong: #CBD5E1;
+  --color-border-cyan: #A5F3FC;
+
+  /* Semantic Status */
+  --color-danger: #DC2626;
+  --color-danger-ink: #B91C1C;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+  --color-warn: #B45309;
+  --color-warn-bg: #FFFBEB;
+  --color-warn-border: #FDE68A;
+  --color-ok: #047857;
+  --color-ok-bg: #ECFDF5;
+  --color-ok-border: #A7F3D0;
+
+  /* Calibrated ECG Canvas */
+  --color-canvas-bg: #071923;
+  --color-canvas-grid-minor: rgba(34, 211, 238, 0.06);
+  --color-canvas-grid-major: rgba(34, 211, 238, 0.14);
+  --color-canvas-trace: #22D3EE;
+  --color-canvas-trace-ok: #059669;
+  --color-canvas-rpeak: #F59E0B;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-sans);
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Nested Radii */
+  --radius-badge: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 999px;
+
+  /* Neutral Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.12);
+
+  /* Single Motion Curve */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+
+  /* Layout Dimensions */
+  --navbar-height: 64px;
+  --topbar-height: 60px;
+  --sidebar-width: 260px;
+  --container-max: 1440px;
+}

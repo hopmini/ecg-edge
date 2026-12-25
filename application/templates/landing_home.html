@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}ECG Edge — Tín hiệu rõ, cảnh báo có bằng chứng{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/landing.css">{% endblock %}
+{% block content %}
+<div class="ecg-product">
+<section class="product-hero container">
+  <div class="product-intro">
+    <p class="product-kicker">ECG Edge / Đồ án nghiên cứu</p>
+    <h1>Từ tín hiệu ECG<br>đến cảnh báo<br><em>tại biên.</em></h1>
+    <p class="product-lead">Thiết bị đeo thu tín hiệu. Edge kiểm chất lượng và phân tích. Cloud lưu bằng chứng để người giám sát xem lại.</p>
+    <div class="product-actions"><a class="btn btn-accent btn-lg" href="/guide">Thử với dữ liệu mẫu</a><a class="btn btn-outline btn-lg" href="/dashboard">Mở giám sát</a></div>
+    <p class="product-caption">Bản nghiên cứu · Nguồn mô phỏng / MIT-BIH<br>Chưa kiểm chứng trên thiết bị đeo vật lý.</p>
+  </div>
+  <figure class="signal-sheet">
+    <figcaption><span>01 / Cửa sổ tín hiệu</span><span class="signal-source">Synthetic · minh họa</span></figcaption>
+    <div class="signal-chart">
+      <svg viewBox="0 0 600 220" role="img" aria-label="Sóng ECG tổng hợp minh họa, không phải số đo trực tiếp">
+        <defs><pattern id="ecg-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#d7e4e3" stroke-width=".6"/></pattern></defs>
+        <rect width="600" height="220" fill="url(#ecg-grid)"/>
+        <path d="M0 135H22Q28 122 34 135H46L51 143 57 65 64 168 71 134H87Q100 107 115 135H142Q148 122 154 135H166L171 143 177 65 184 168 191 134H207Q220 107 235 135H262Q268 122 274 135H286L291 143 297 65 304 168 311 134H327Q340 107 355 135H382Q388 122 394 135H406L411 143 417 65 424 168 431 134H447Q460 107 475 135H502Q508 122 514 135H526L531 143 537 65 544 168 551 134H567Q580 107 595 135H600" fill="none" stroke="#0c6d64" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="signal-facts"><div><small>Tần số mẫu demo</small><strong>360 <span>Hz</span></strong></div><div><small>Nguồn tín hiệu</small><strong>1 <span>kênh</span></strong></div><div><small>Xử lý</small><strong>Edge <span>+ Cloud</span></strong></div></div>
+    <p class="signal-note">Hình minh họa tĩnh. Không biểu thị kết nối, nhịp tim hay sức khỏe hiện tại.</p>
+    <div class="signal-evidence"><span>02 / Bằng chứng cảnh báo</span><p>Thời điểm · Người đeo · Thiết bị · Phiên đo · Đoạn ECG</p></div>
+  </figure>
+</section>
+<section class="product-flow container" aria-label="Ba tầng xử lý">
+  <article><span class="flow-index">01</span><h2>Thu tín hiệu</h2><p>Simulator phát ECG có nguồn và thời gian rõ ràng. Không cần mua cảm biến để bắt đầu.</p><a href="/guide#samples">Chọn file mẫu</a></article>
+  <article><span class="flow-index">02</span><h2>Phân tích tại biên</h2><p>Kiểm SQI, tìm nhịp, chạy suy luận và đệm dữ liệu khi mất kết nối.</p><a href="/architecture">Xem kiến trúc</a></article>
+  <article><span class="flow-index">03</span><h2>Xem và đối chiếu</h2><p>Mở đoạn ECG, xác nhận hoặc giải quyết cảnh báo. Phân biệt tín hiệu kém với nghi ngờ bất thường.</p><a href="/dashboard">Vào màn giám sát</a></article>
+</section>
+<section class="product-use container">
+  <div><p class="product-kicker">Bắt đầu từ đâu?</p><h2>Một hệ thống.<br>Một cổng điều khiển.</h2><p>Không có nghiệp vụ đặt lịch, khám hay kê đơn.</p></div>
+  <div class="product-role-list">
+    <a href="/dashboard?tab=triage"><span>Giám sát & cảnh báo<small>Tín hiệu ECG, chất lượng, bằng chứng và xử lý cảnh báo.</small></span></a>
+    <a href="/dashboard?tab=schedule"><span>Người đeo, thiết bị & Edge<small>Định danh nguồn, phiên đo, cấu hình và trạng thái kết nối.</small></span></a>
+    <a href="/dashboard?tab=research"><span>Thực nghiệm<small>So sánh Edge / Cloud, mô hình và khả năng phục hồi kết nối.</small></span></a>
+  </div>
+</section>
+<section class="product-boundary container"><p class="product-kicker">Đề tài: Nghiên cứu giải pháp cho hệ thống cảnh báo bất thường qua tín hiệu điện tâm đồ sử dụng thiết bị đeo và mạng điện toán biên.</p><h2>Thử nghiệm kỹ thuật, chưa dùng để chẩn đoán.</h2><p>Phát hiện nhịp nhanh/chậm dựa trên tín hiệu và ngưỡng cấu hình. Chất lượng thấp là cảnh báo kỹ thuật. Nhãn model là kết quả nghiên cứu; không phải kết luận bệnh.</p><a href="/research">Đọc kết quả và giới hạn thực nghiệm</a></section>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/landing.js"></script>{% endblock %}

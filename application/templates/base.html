@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}ECG Edge Cloud — Nền tảng nghiên cứu giám sát điện tâm đồ phân tán từ thiết bị đeo đến Edge và Cloud.{% endblock %}">
+  <title>{% block title %}ECG Edge Cloud{% endblock %}</title>
+  <link rel="preload" href="/static/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/vendor/fontawesome/css/all.min.css">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body data-portal="{{ portal | default('landing') }}" data-page="{{ page | default(portal | default('landing')) }}">
+  <a class="skip-link" href="#main-content" data-i18n="nav.skip">Chuyển đến nội dung chính</a>
+
+  {% if show_navbar | default(true) %}
+  {% block navbar %}
+  <header class="site-navbar">
+    <div class="navbar-inner">
+      <a class="navbar-brand" href="/" aria-label="ECG Edge Cloud">
+        <span class="brand-mark-box" aria-hidden="true">
+          <i class="ecg-icon fa-solid fa-wave-square" style="font-size: 20px" aria-hidden="true"></i>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title" data-i18n="nav.brand_title">ECG Edge Cloud</span>
+          <span class="brand-subtitle" data-i18n="nav.brand_sub">Wearable · Edge · Cloud</span>
+        </span>
+      </a>
+
+      <nav class="navbar-links" aria-label="Main navigation">
+        <a class="nav-link" href="/" data-nav-path="/" data-i18n="nav.home">Trang chủ</a>
+        <a class="nav-link" href="/architecture" data-nav-path="/architecture" data-i18n="nav.architecture">Kiến trúc biên</a>
+        <a class="nav-link" href="/guide" data-nav-path="/guide">Hướng dẫn thử</a>
+        <a class="nav-link" href="/research" data-nav-path="/research" data-i18n="nav.research">Thực nghiệm & mô hình</a>
+
+        <a class="nav-link" href="/dashboard">Điều khiển ECG</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-btn="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn-outline btn-sm" href="/login" data-auth-guest data-i18n="nav.login">Đăng nhập</a>
+
+        <a class="user-pill hidden" href="/dashboard" data-auth-user data-auth-portal-link>
+          <span class="user-avatar" data-auth-avatar>U</span>
+          <span class="user-pill-meta">
+            <span class="user-pill-name" data-auth-name>User</span>
+            <span class="user-pill-role" data-auth-role></span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-ghost btn-sm hidden" data-auth-user data-auth-logout data-i18n="nav.logout">Đăng xuất</button>
+      </div>
+
+      <button type="button" class="navbar-hamburger" id="navbar-hamburger" aria-expanded="false" aria-controls="navbar-mobile-drawer" data-i18n-aria="nav.menu_open" aria-label="Mở menu điều hướng">
+        <i class="ecg-icon fa-solid fa-bars" style="font-size: 20px" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="navbar-mobile-drawer" id="navbar-mobile-drawer">
+      <a class="nav-link" href="/" data-nav-path="/" data-i18n="nav.home">Trang chủ</a>
+      <a class="nav-link" href="/architecture" data-nav-path="/architecture" data-i18n="nav.architecture">Kiến trúc biên</a>
+      <a class="nav-link" href="/guide" data-nav-path="/guide">Hướng dẫn thử</a>
+        <a class="nav-link" href="/research" data-nav-path="/research" data-i18n="nav.research">Thực nghiệm & mô hình</a>
+
+      <div class="mobile-drawer-group">
+        <a class="dropdown-item" href="/dashboard" data-nav-path="/dashboard" >Điều khiển ECG</a>
+      </div>
+
+      <div class="mobile-drawer-group">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-btn="vi" aria-pressed="true">VI</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a class="btn btn-outline" href="/login" data-auth-guest data-i18n="nav.login">Đăng nhập</a>
+
+        <a class="user-pill hidden" href="/dashboard" data-auth-user data-auth-portal-link>
+          <span class="user-avatar" data-auth-avatar>U</span>
+          <span class="user-pill-meta">
+            <span class="user-pill-name" data-auth-name>User</span>
+            <span class="user-pill-role" data-auth-role></span>
+          </span>
+        </a>
+        <button type="button" class="btn btn-outline hidden" data-auth-user data-auth-logout data-i18n="nav.logout">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  {% endblock %}
+  {% endif %}
+
+  <main id="main-content" tabindex="-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% if show_footer | default(true) %}
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="navbar-brand" href="/">
+            <span class="brand-mark-box" aria-hidden="true">
+              <i class="ecg-icon fa-solid fa-wave-square" style="font-size: 20px" aria-hidden="true"></i>
+            </span>
+            <span class="brand-text">
+              <span class="brand-title" data-i18n="nav.brand_title">ECG Edge Cloud</span>
+              <span class="brand-subtitle" data-i18n="nav.brand_sub">Wearable · Edge · Cloud</span>
+            </span>
+          </a>
+          <p class="footer-brand-desc" data-i18n="footer.desc">Nghiên cứu cảnh báo bất thường ECG từ thiết bị đeo, xử lý tại biên và đồng bộ Cloud.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.col_platform">Nền tảng</h3>
+          <ul>
+            <li><a href="/" data-i18n="footer.link_home">Tổng quan hệ thống</a></li>
+            <li><a href="/architecture" data-i18n="footer.link_arch">Kiến trúc 3 tầng</a></li>
+            <li><a href="/research" data-i18n="footer.link_research">Mô hình MIT-BIH & Benchmark</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.col_portals">Cổng truy cập</h3>
+          <ul>
+            <li><a href="/dashboard">Điều khiển ECG</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.col_research">Nghiên cứu & minh bạch</h3>
+          <ul>
+            <li><a href="/login" data-i18n="footer.link_login">Đăng nhập tài khoản</a></li>
+            <li><a href="/healthcheck">Healthcheck</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-disclaimer" data-i18n="footer.disclaimer">
+          Công cụ phục vụ nghiên cứu học thuật, không phải thiết bị y tế được chứng nhận và không thay thế chẩn đoán cấp cứu lâm sàng.
+        </p>
+        <div class="stack-tags">
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">PostgreSQL 16</span>
+          <span class="stack-tag">Redis Streams</span>
+          <span class="stack-tag">ONNX Runtime</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+  {% endblock %}
+  {% endif %}
+
+  <div id="ecg-toast-region" class="toast-region" role="status" aria-live="polite"></div>
+  <div id="ecg-modal-root"></div>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ws.js"></script>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/ecg_canvas.js"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

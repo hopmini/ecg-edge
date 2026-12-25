@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% set show_navbar = true %}
+{% set show_footer = true %}
+
+{% block title %}Nghiên cứu & AI MIT-BIH — ECG Edge Cloud{% endblock %}
+{% block meta_description %}Báo cáo trung thực phân chia tập dữ liệu MIT-BIH 47 bệnh nhân, so sánh 1D-CNN FP32 vs INT8, benchmark Edge-Cloud và trình mô phỏng sóng ECG phía trình khách.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/landing.css">
+{% endblock %}
+
+{% block content %}
+<section class="page-hero-header">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="section-eyebrow-line" aria-hidden="true"></span>
+      <span data-i18n="res.eyebrow">Học thuật & minh bạch mô hình</span>
+    </div>
+    <h1 data-i18n="res.title">Nghiên cứu MIT-BIH, Benchmark Edge-Cloud & Mô phỏng sóng</h1>
+    <p data-i18n="res.lead">
+      Trình bày trung thực phương pháp chia 48 bản ghi / 47 bệnh nhân MIT-BIH, hạn chế mất cân bằng lớp của 1D-CNN (research_only) và số liệu tiết kiệm băng thông có kiểm soát.
+    </p>
+  </div>
+</section>
+
+<!-- 1. MIT-BIH Split & Honest Research Notice -->
+<section class="landing-section landing-section--white">
+  <div class="container">
+    <div class="notice-banner warn" style="margin-bottom: var(--space-6);">
+      <span class="icon-slot" data-icon="alert-triangle" data-icon-size="18"></span>
+      <span data-i18n="res.disclaimer">
+        Lưu ý minh bạch: Mô hình 1D-CNN ONNX gắn nhãn research_only, không phải thiết bị y tế được chứng nhận. Độ chính xác tổng thể (~95.8%) bị chi phối bởi lớp đa số N trong khi recall các lớp thiểu số S/F/Q bằng 0.
+      </span>
+    </div>
+
+    <div class="kpi-strip-4" style="margin-bottom: var(--space-8);">
+      <div class="kpi-box">
+        <span class="kpi-box-label" data-i18n="res.kpi_split">Chia tập dữ liệu</span>
+        <span class="kpi-box-value">48 / 47</span>
+        <span class="kpi-box-sub" data-i18n="res.kpi_split_sub">48 bản ghi · 47 bệnh nhân (gộp 201/202)</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-box-label" data-i18n="res.kpi_classes">Chuẩn lớp AAMI</span>
+        <span class="kpi-box-value">N · S · V · F · Q</span>
+        <span class="kpi-box-sub" data-i18n="res.kpi_classes_sub">5 nhóm nhịp tim chuẩn AAMI EC57</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-box-label" data-i18n="res.kpi_acc">Accuracy / Macro-F1</span>
+        <span class="kpi-box-value">~95.8% / ~0.364</span>
+        <span class="kpi-box-sub" data-i18n="res.kpi_acc_sub">Recall S/F/Q = 0 trên tập kiểm thử</span>
+      </div>
+      <div class="kpi-box">
+        <span class="kpi-box-label" data-i18n="res.kpi_bw">Giảm HTTP body (Baseline)</span>
+        <span class="kpi-box-value">97.063%</span>
+        <span class="kpi-box-sub" data-i18n="res.kpi_bw_sub">17 cấu hình / 170 lượt chạy có kiểm soát</span>
+      </div>
+    </div>
+
+    <!-- Honest CNN FP32 vs INT8 Table -->
+    <div class="section-head" style="margin-bottom: var(--space-4);">
+      <h2 class="section-title" data-i18n="res.model_table_title">Đối chiếu 1D-CNN FP32 vs INT8 (research_only)</h2>
+    </div>
+
+    <div class="table-scroll" style="margin-bottom: var(--space-8);">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th data-i18n="res.col_variant">Biến thể ONNX</th>
+            <th data-i18n="res.col_status">Trạng thái sử dụng</th>
+            <th data-i18n="res.col_acc">Accuracy</th>
+            <th data-i18n="res.col_macro">Macro-F1</th>
+            <th data-i18n="res.col_minority">Recall S / F / Q</th>
+            <th data-i18n="res.col_mem">Đặc tính bộ nhớ & suy luận</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">ecg_cnn_fp32.onnx</td>
+            <td><span class="badge badge-warn">research_only</span></td>
+            <td class="mono">~95.8%</td>
+            <td class="mono">~0.364</td>
+            <td class="mono">0 / 0 / 0</td>
+            <td data-i18n="res.fp32_mem">session.run &lt; 1 ms (cửa sổ 3 s); mức tham chiếu VmHWM chuẩn</td>
+          </tr>
+          <tr>
+            <td class="mono">ecg_cnn_int8.onnx</td>
+            <td><span class="badge badge-warn">research_only</span></td>
+            <td class="mono">~95.8%</td>
+            <td class="mono">~0.364</td>
+            <td class="mono">0 / 0 / 0</td>
+            <td data-i18n="res.int8_mem">session.run &lt; 1 ms (cửa sổ 3 s); VmHWM tăng nhẹ +0.8–1.1% so với FP32</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Controlled Benchmark Findings -->
+    <div class="section-head" style="margin-bottom: var(--space-4);">
+      <h2 class="section-title" data-i18n="res.bench_title">Kết quả benchmark Edge vs Cloud có kiểm soát</h2>
+      <p class="section-lead" data-i18n="res.bench_lead">
+        Tổng hợp từ 17 cấu hình / 170 lượt chạy mô phỏng độ trễ WAN và gián đoạn mạng, tách biệt với dữ liệu telemetry sản xuất.
+      </p>
+    </div>
+
+    <div class="validation-grid">
+      <article class="validation-card">
+        <div class="validation-metric">97.063%</div>
+        <h3 data-i18n="res.b1_title">Baseline Smart Offload</h3>
+        <p data-i18n="res.b1_desc">
+          Giảm 97.063% dung lượng HTTP body gửi lên Cloud so với đẩy thô toàn bộ cửa sổ 360 Hz liên tục.
+        </p>
+      </article>
+      <article class="validation-card">
+        <div class="validation-metric">61.239%</div>
+        <h3 data-i18n="res.b2_title">Chế độ Preview trực quan</h3>
+        <p data-i18n="res.b2_desc">
+          Vẫn tiết kiệm 61.239% băng thông HTTP ngay cả khi bật khung xem trước sóng phục vụ màn hình theo dõi.
+        </p>
+      </article>
+      <article class="validation-card">
+        <div class="validation-metric">58.568%</div>
+        <h3 data-i18n="res.b3_title">Snapshot & Retry ngoại tuyến</h3>
+        <p data-i18n="res.b3_desc">
+          Khi kèm chụp ảnh sóng cảnh báo và cơ chế thử lại qua SQLite Outbox sau đứt mạng, mức tiết kiệm đạt 58.568%.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Interactive Client-Side ECG Waveform Preset Visualizer -->
+<section class="landing-section landing-section--subtle">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="res.viz_title">Trình mô phỏng mẫu sóng ECG (xử lý hoàn toàn tại trình duyệt)</h2>
+      <p class="section-lead" data-i18n="res.viz_lead">
+        Chọn 1 trong 4 kịch bản mẫu để quan sát hình thái P-QRS-T, vị trí đỉnh R và chỉ số SQI trên lưới 25 mm/s mà không cần gọi API nội bộ.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="preset-toolbar" role="group" aria-label="ECG waveform presets">
+        <button type="button" class="btn btn-outline preset-btn active" data-ecg-preset="normal" data-i18n="res.preset_normal">Nhịp xoang bình thường (Normal)</button>
+        <button type="button" class="btn btn-outline preset-btn" data-ecg-preset="pvc" data-i18n="res.preset_pvc">Ngoại tâm thu thất (PVC)</button>
+        <button type="button" class="btn btn-outline preset-btn" data-ecg-preset="tachycardia" data-i18n="res.preset_tachy">Nhịp nhanh xoang (Tachycardia)</button>
+        <button type="button" class="btn btn-outline preset-btn" data-ecg-preset="lead_off" data-i18n="res.preset_leadoff">Tuột điện cực / nhiễu (Lead-off)</button>
+      </div>
+
+      <div class="ecg-canvas-wrap">
+        <canvas id="research-preset-canvas" class="ecg-canvas" width="960" height="260"></canvas>
+      </div>
+
+      <div class="preset-readout-grid">
+        <div class="hero-metric-box">
+          <div class="hero-metric-label" data-i18n="res.read_pattern">Kịch bản đang chọn</div>
+          <div class="hero-metric-val" id="res-preset-name">Normal</div>
+        </div>
+        <div class="hero-metric-box">
+          <div class="hero-metric-label" data-i18n="res.read_bpm">Nhịp tim ước tính</div>
+          <div class="hero-metric-val" id="res-preset-bpm">72 BPM</div>
+        </div>
+        <div class="hero-metric-box">
+          <div class="hero-metric-label" data-i18n="res.read_sqi">Chỉ số SQI</div>
+          <div class="hero-metric-val" id="res-preset-sqi">96 %</div>
+        </div>
+        <div class="hero-metric-box">
+          <div class="hero-metric-label" data-i18n="res.read_gate">Quyết định SQI Gate</div>
+          <div class="hero-metric-val" id="res-preset-gate">Pass</div>
+        </div>
+      </div>
+
+      <p class="muted text-sm" id="res-preset-note" style="margin-top: var(--space-3);"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/landing.js"></script>
+{% endblock %}

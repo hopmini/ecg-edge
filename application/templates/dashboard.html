@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% set show_navbar = false %}
+{% set show_footer = false %}
+
+{% block title %}ECG Edge Cloud — Giám sát ECG &amp; cảnh báo{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/dashboard_shell.css">
+{% endblock %}
+
+{% block content %}
+<div id="dashboard-shell-root"></div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard_shell.js"></script>
+<script src="/static/js/admin_portal.js"></script>
+<script src="/static/js/monitor_portal.js"></script>
+{% endblock %}

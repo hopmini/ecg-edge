@@ -1,0 +1,40 @@
+{
+  "source": "synthetic_teaching_v1",
+  "seed": 42,
+  "sample_rate_hz": 360,
+  "duration_seconds": 12,
+  "unit": "mV",
+  "clinical_ground_truth": false,
+  "files": {
+    "normal.csv": {
+      "sha256": "60840c607c5b397071057c7323a337cf8bc8ff82e3c999b6892ceed646f92f31",
+      "sample_count": 4320,
+      "generator_bpm": 72
+    },
+    "tachycardia.csv": {
+      "sha256": "bb9269acebf20f6bd2f57fad35fc63caeb727106590227d17955cd4d691ce841",
+      "sample_count": 4320,
+      "generator_bpm": 150
+    },
+    "bradycardia.csv": {
+      "sha256": "43c1db7cefa17a3ebb5a27ccc29f0eec0101bed4ba62284165c049661472345e",
+      "sample_count": 4320,
+      "generator_bpm": 42
+    },
+    "pvc_like.csv": {
+      "sha256": "49ade4be197278a44d97af68ffc7e8096868e7d3a10109b24bc87a737ecc2cdc",
+      "sample_count": 4320,
+      "generator_bpm": 72
+    },
+    "lead_off.csv": {
+      "sha256": "c76aea8b950c8d74064e19e59d2e94c8e25b3a476f78d9f7b8b500a405c9a7ba",
+      "sample_count": 4320,
+      "generator_bpm": null
+    },
+    "noise.csv": {
+      "sha256": "f11d00f5dc2e08105f1bdb04cd4cfd5df4deca466446fd857c94f102f4af064f",
+      "sample_count": 4320,
+      "generator_bpm": 72
+    }
+  }
+}

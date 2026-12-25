@@ -1,0 +1,9 @@
+# Optional CPU research environment; normal application startup does not import Torch.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+onnx==1.24.0
+onnxruntime==1.32.0
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+wfdb==6.3.0

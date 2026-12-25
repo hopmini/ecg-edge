@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Bắt đầu và dữ liệu mẫu — ECG Edge{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/static/css/landing.css">{% endblock %}
+{% block content %}
+<div class="ecg-product"><section class="container product-guide">
+<p class="product-kicker">Hướng dẫn / Demo nghiên cứu</p><h1>Thử một tín hiệu.<br>Hiểu một cảnh báo.</h1>
+<p class="product-lead">ECG là tín hiệu điện của tim theo thời gian. Demo dùng chuỗi mẫu 360 Hz, đơn vị mV; không cần gắn thiết bị lên người.</p>
+<div class="guide-callout">Chỉ dùng dữ liệu tổng hợp hoặc dữ liệu bạn có quyền sử dụng. Mẫu dưới đây không chứa dữ liệu người thật, không có nhãn chẩn đoán lâm sàng.</div>
+<h2 id="samples">1. Chọn dữ liệu mẫu</h2><p>Mỗi file có 4.320 mẫu, dài 12 giây. CSV một cột <code>mV</code>. Nhịp ghi dưới đây là tham số tạo sóng, chưa phải đầu ra thuật toán.</p>
+<div class="guide-samples">
+{% for name, title, description in [
+('normal','Nhịp thường · 72 BPM','Đối chiếu đường cơ sở và phát hiện đỉnh R.'),
+('tachycardia','Nhịp nhanh · 150 BPM','Kiểm nhánh nhịp nhanh theo ngưỡng cấu hình.'),
+('bradycardia','Nhịp chậm · 42 BPM','Kiểm nhánh nhịp chậm theo ngưỡng cấu hình.'),
+('pvc_like','Dạng giống PVC','Có nhịp rộng đảo pha; model có thể phân loại sai.'),
+('lead_off','Tuột điện cực mô phỏng','Biên độ rất nhỏ; cần báo chất lượng kém, không kết luận ngừng tim.'),
+('noise','Nhiễu mạnh','Kiểm SQI; có thể cần cửa sổ hoặc mức nhiễu khác để vượt ngưỡng.') ] %}
+<article><h3>{{ title }}</h3><p>{{ description }}</p><a href="/static/samples/{{ name }}.csv" download>Tải {{ name }}.csv</a></article>
+{% endfor %}
+</div><p><a href="/static/samples/manifest.json">Manifest nguồn, tần số mẫu và SHA-256</a></p>
+<h2>2. Thử file trong AI Lab</h2>
+<ol><li>Đăng nhập tài khoản <strong>admin</strong> trên môi trường local đã seed.</li><li>Mở <a href="/dashboard">Giám sát</a>, chọn <strong>Nguồn ECG & phân tích</strong>, tải CSV vừa lấy, chọn 360 Hz và mV nếu có trường cấu hình.</li><li>Chạy phân tích; xem nguồn, SQI, BPM, backend/model và nhãn. Lưu kết quả thực tế, kể cả khi nhãn khác kỳ vọng.</li><li>Thử file rỗng, sai cột hoặc có NaN: phải từ chối dữ liệu sai; không thay bằng preset.</li></ol>
+<div class="guide-callout">Tải file chỉ kiểm nhánh phân tích. Nó không chứng minh simulator, Redis, Edge, lưu cảnh báo hoặc WebSocket đang hoạt động.</div>
+<h2>3. Thử luồng trực tiếp</h2>
+<ol><li>Khởi động đủ API, Redis, Edge, scanner và simulator bằng bộ chạy local. Kiểm trạng thái ở <strong>Quản trị → Vận hành</strong>.</li><li>Vào <strong>Giám sát → Phân luồng</strong>. Chọn đúng thiết bị có phiên synthetic đang hoạt động; ghi lại ID phiên.</li><li>Trong thanh mô phỏng, chọn <strong>tachycardia</strong>, thời lượng 30 giây, gửi lệnh. Phải thấy trạng thái đã áp dụng, không chỉ đã gửi.</li><li>Chờ đủ cửa sổ xử lý, đối chiếu thời gian/phiên/thiết bị và mở đoạn ECG của cảnh báo mới. Cảnh báo mẫu cũ trong seed không tính là kết quả lần thử.</li><li>Xác nhận (ACK), giải quyết (Resolve), kiểm lịch sử. Chạy tiếp lead_off, noise và disconnect; tín hiệu mất hoặc kém không được hiển thị như bình thường.</li></ol>
+<h2>4. Trước khi đưa lên máy khác</h2><p>Tạo DB mới, nạp biến môi trường từ <code>.env</code>, chạy migration rồi seed local. Không chép DB, credential, thư mục runtime hoặc dữ liệu cá nhân vào Git. Mật khẩu demo phải đổi hoặc bỏ trước khi mở Internet.</p>
+<p>Trong source: đọc <code>docs/INSTALL.md</code>, <code>docs/ECG_TEST_GUIDE.md</code> và <code>docs/PRODUCT_SPEC.md</code> để có lệnh cài, bảng nghiệm thu và công việc còn lại.</p>
+</section></div>
+{% endblock %}
+{% block extra_js %}<script src="/static/js/landing.js"></script>{% endblock %}
