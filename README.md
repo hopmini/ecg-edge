@@ -16,7 +16,9 @@ bash run.sh
 
 Chưa có Git thì tải **Code → Download ZIP**, giải nén, mở terminal trong thư mục rồi chạy `bash run.sh`. Script tự cài gói hệ thống còn thiếu (hỏi mật khẩu sudo nếu cần), tạo venv, cài thư viện Python, tạo PostgreSQL riêng và khởi động demo. Phần đã cài được bỏ qua. Mở URL script in ra, đăng nhập `admin` / `admin123` chỉ để thử local. Dừng bằng `bash run.sh stop`; chạy lại cùng lệnh để tiếp tục. Không cần mua ECG, cài Node.js hoặc tải dataset để chạy demo tổng hợp.
 
-DB, ECG và khóa nằm trong `.local-runtime/`, không đưa lên Git. Không xóa thư mục này nếu cần giữ dữ liệu. Model huấn luyện/MIT-BIH không đi kèm; thiếu model sẽ ghi rõ heuristic fallback. Windows thuần cần cài WSL2 Ubuntu 24.04 trước; macOS chưa hỗ trợ bộ chạy này.
+DB, ECG và khóa nằm trong `.local-runtime/`, không đưa lên Git. Không xóa thư mục này nếu cần giữ dữ liệu. Có sẵn CNN INT8 khoảng 20 KB trong `models/`, chạy ONNX Runtime trên CPU; không cần dataset, Torch hoặc API key. Thiếu/hỏng model sẽ ghi rõ heuristic fallback. Model chỉ phục vụ nghiên cứu, recall S/F/Q bằng 0 trên đánh giá cũ; xem [model card](models/README.md). Windows thuần cần cài WSL2 Ubuntu 24.04 trước; macOS chưa hỗ trợ bộ chạy này.
+
+Tùy chọn **Phân tích bằng Groq** giải thích chỉ số và kết quả ECG qua API thật, trong mẫu/file đã phân tích và chi tiết cảnh báo. Cần `GROQ_API_KEY` tại backend; không gửi thông tin định danh hoặc sóng thô, không tạo/đổi cảnh báo bằng LLM. Xem [tích hợp Groq và demo](docs/AI_DETECTION.md#groq-api-tùy-chọn).
 
 | Cần biết | Tài liệu |
 |---|---|
@@ -35,7 +37,7 @@ DB, ECG và khóa nằm trong `.local-runtime/`, không đưa lên Git. Không x
 - `/dashboard`: một cổng điều khiển với 5 mục: Giám sát ECG, Cảnh báo ECG, Nguồn ECG & phân tích, Người đeo/thiết bị/Edge, Thực nghiệm.
 - Dùng tài khoản `admin` demo; seed cấp quyền monitor rõ ràng trên ba hồ sơ tổng hợp. Admin không tự có quyền trên mọi dữ liệu.
 - `/`: giới thiệu; `/guide`: file mẫu; `/architecture`: kiến trúc; `/research`: kết quả và giới hạn; `/docs`: OpenAPI.
-- `/admin` và `/monitor` chuyển về `/dashboard`. Đã xóa cổng người đeo, đăng ký công khai, chatbot/LLM, triệu chứng/SOS, danh bạ khẩn cấp và nghiệp vụ phòng khám.
+- `/admin` và `/monitor` chuyển về `/dashboard`. Đã xóa cổng người đeo, đăng ký công khai, chatbot tự do, triệu chứng/SOS, danh bạ khẩn cấp và nghiệp vụ phòng khám. Groq chỉ giải thích kết quả ECG theo yêu cầu.
 - Dữ liệu, schema/migration cũ giữ để nâng cấp an toàn. Tên `patient_id`, `doctor_id` còn trong DB/transport để giữ provenance và gói đang đệm.
 
 Phạm vi và phần cần làm: [PRODUCT_SPEC](docs/PRODUCT_SPEC.md). Demo từng bước: [DEMO_SCRIPT](docs/DEMO_SCRIPT.md). Ma trận kiểm thử: [ECG_TEST_GUIDE](docs/ECG_TEST_GUIDE.md).
@@ -52,4 +54,4 @@ env ENVIRONMENT=test SQLALCHEMY_DATABASE_URI=sqlite:// \
   .venv/bin/pytest -q
 ```
 
-Cài dependency kiểm thử/nghiên cứu trước khi chạy toàn suite: xem INSTALL. Test PostgreSQL cần DB `ecg_test_*` riêng, không dùng DB ứng dụng. Model/benchmark raw trong `data/` không đưa Git mặc định; chuyển artifact có manifest riêng nếu muốn tái lập. Thiếu model thì phải hiển thị fallback, không coi kết quả heuristic là CNN.
+Cài dependency kiểm thử/nghiên cứu trước khi chạy toàn suite: xem INSTALL. Test PostgreSQL cần DB `ecg_test_*` riêng, không dùng DB ứng dụng. Dataset, artifact huấn luyện đầy đủ và benchmark raw trong `data/` không đưa Git; bản model suy luận đã xác minh có trong `models/`. Muốn tái lập nghiên cứu cần chuyển dữ liệu/manifest riêng. Heuristic phải hiển thị fallback, không coi là CNN.

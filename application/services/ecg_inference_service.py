@@ -9,7 +9,10 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 
 from application.config import Config
-from application.services.model_registry_service import PREPROCESSING, RESEARCH_LIMIT, validate_model
+from application.services.model_registry_service import (
+    BUNDLED_MODEL_PATH, BUNDLED_MODEL_SHA256, BUNDLED_MODEL_VERSION,
+    PREPROCESSING, RESEARCH_LIMIT, validate_model,
+)
 
 logger = logging.getLogger("ecg.inference")
 
@@ -43,7 +46,12 @@ class ECGInferenceEngine:
         self.last_error = None
         self.previous_model = None
         if self.model_path and os.path.isfile(self.model_path):
-            self.reload_model(self.model_path, model_version if model_version != "heuristic_v1" else os.path.basename(self.model_path))
+            if os.path.realpath(self.model_path) == str(BUNDLED_MODEL_PATH.resolve()):
+                self.reload_model(self.model_path, BUNDLED_MODEL_VERSION, BUNDLED_MODEL_SHA256, "INT8")
+            else:
+                self.reload_model(self.model_path, model_version if model_version != "heuristic_v1" else os.path.basename(self.model_path))
+        elif self.model_path:
+            self.last_error = "model_artifact_missing"
 
     @staticmethod
     def prepare_model(model_path, model_version, checksum=None, precision=None):

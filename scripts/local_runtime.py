@@ -214,7 +214,7 @@ def configured_environment(runtime):
         atomic_json(private, {name: secrets.token_urlsafe(32) for name in ("JWT_SECRET_KEY", "EDGE_API_KEY", "EDGE_STATUS_TOKEN")})
     for name, value in json.loads(private.read_text()).items():
         env.setdefault(name, value)
-    env.update({"RUNTIME_DIR": str(runtime), "APP_HOST": "127.0.0.1", "STREAM_TRANSPORT": "redis", "NOTIFICATION_MODE": "sink", "NOTIFICATION_ALLOW_EXTERNAL": "false", "TELEGRAM_BOT_TOKEN": "", "SMTP_HOST": "", "GEMINI_API_KEY": "", "GROQ_API_KEY": ""})
+    env.update({"RUNTIME_DIR": str(runtime), "APP_HOST": "127.0.0.1", "STREAM_TRANSPORT": "redis", "NOTIFICATION_MODE": "sink", "NOTIFICATION_ALLOW_EXTERNAL": "false", "TELEGRAM_BOT_TOKEN": "", "SMTP_HOST": "", "GEMINI_API_KEY": ""})
     for name, relative in {"ECG_STORAGE_PATH": "ecg", "AI_JOB_STORAGE_PATH": "ai_jobs", "EDGE_OFFLINE_DB_PATH": "edge.db", "WEARABLE_STATE_DB_PATH": "wearable.db"}.items():
         env.setdefault(name, str(runtime / relative))
     env.setdefault("APP_PORT", "8088")
@@ -241,7 +241,10 @@ def start(runtime):
     def launch(name, command):
         fd = os.open(attempt / (name + ".log"), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         try:
-            child = subprocess.Popen(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL, stdout=fd, stderr=fd, start_new_session=True)
+            child_env = env.copy()
+            if name != "server":
+                child_env.pop("GROQ_API_KEY", None)
+            child = subprocess.Popen(command, cwd=ROOT, env=child_env, stdin=subprocess.DEVNULL, stdout=fd, stderr=fd, start_new_session=True)
         finally:
             os.close(fd)
         try:

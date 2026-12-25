@@ -17,11 +17,11 @@
   }
 
   function drawCalibratedGrid(ctx, w, h) {
-    ctx.fillStyle = "#071923";
+    ctx.fillStyle = "#10252C";
     ctx.fillRect(0, 0, w, h);
 
     // Minor ECG grid (12px)
-    ctx.strokeStyle = "rgba(34, 211, 238, 0.06)";
+    ctx.strokeStyle = "rgba(104, 213, 190, 0.06)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (var x = 0; x < w; x += 12) {
@@ -35,7 +35,7 @@
     ctx.stroke();
 
     // Major ECG grid (60px = 5 minor boxes)
-    ctx.strokeStyle = "rgba(34, 211, 238, 0.14)";
+    ctx.strokeStyle = "rgba(104, 213, 190, 0.14)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (var mx = 0; mx < w; mx += 60) {
@@ -79,11 +79,12 @@
       var textWidth = ctx.measureText(badgeText).width;
       var bx = Math.max(12, w - textWidth - 24);
       ctx.fillStyle = "rgba(7, 25, 35, 0.82)";
-      ctx.fillRect(bx, 6, textWidth + 12, 20);
-      ctx.strokeStyle = "rgba(34, 211, 238, 0.28)";
-      ctx.strokeRect(bx + 0.5, 6.5, textWidth + 11, 19);
+      var by = w < 600 ? 30 : 6;
+      ctx.fillRect(bx, by, textWidth + 12, 20);
+      ctx.strokeStyle = "rgba(104, 213, 190, 0.28)";
+      ctx.strokeRect(bx + 0.5, by + 0.5, textWidth + 11, 19);
       ctx.fillStyle = "#E2E8F0";
-      ctx.fillText(badgeText, bx + 6, 10);
+      ctx.fillText(badgeText, bx + 6, by + 4);
     }
 
     // Bottom-left amplitude bounds if valid
@@ -120,8 +121,8 @@
       return;
     }
 
-    var minV = Infinity;
-    var maxV = -Infinity;
+    var minV = Number.isFinite(opts.minV) ? opts.minV : Infinity;
+    var maxV = Number.isFinite(opts.maxV) ? opts.maxV : -Infinity;
     for (var i = 0; i < samples.length; i++) {
       var val = Number(samples[i]);
       if (!Number.isFinite(val)) continue;
@@ -136,7 +137,7 @@
     var midV = (maxV + minV) / 2;
     var rawSpan = maxV - minV;
     var span = Math.max(rawSpan, 0.8);
-    var padTop = 32;
+    var padTop = w < 600 ? 60 : 32;
     var padBottom = 26;
     var plotH = Math.max(40, h - padTop - padBottom);
 
@@ -159,7 +160,7 @@
     }
 
     // Waveform trace
-    ctx.strokeStyle = opts.strokeColor || "#22D3EE";
+    ctx.strokeStyle = opts.strokeColor || "#68D5BE";
     ctx.lineWidth = 1.75;
     ctx.lineJoin = "round";
     ctx.beginPath();
@@ -170,7 +171,7 @@
         started = false;
         continue;
       }
-      var x = (k / (samples.length - 1)) * w;
+      var x = (k / ((opts.sampleSpan || samples.length) - 1)) * w;
       var y = mapY(sv);
       if (!started) {
         ctx.moveTo(x, y);
@@ -191,7 +192,7 @@
         if (!Number.isInteger(idx) || idx < 0 || idx >= samples.length) continue;
         var rv = Number(samples[idx]);
         if (!Number.isFinite(rv)) continue;
-        var rx = (idx / (samples.length - 1)) * w;
+        var rx = (idx / ((opts.sampleSpan || samples.length) - 1)) * w;
         var ry = mapY(rv);
         ctx.beginPath();
         ctx.moveTo(rx, padTop - 4);
@@ -211,7 +212,7 @@
     var opts = Object.assign({
       maxSamples: 720,
       sampleRateHz: 360,
-      strokeColor: "#22D3EE",
+      strokeColor: "#68D5BE",
       label: "Lead II",
       unit: "mV"
     }, options || {});
@@ -220,6 +221,17 @@
     var rPeaks = [];
     var meta = { bpm: null, sqi: null, beatClass: null };
     var rafId = null;
+    // Match bitmap to its displayed size so captions stay readable on phones.
+    var resizeObserver = typeof ResizeObserver === "function" ? new ResizeObserver(function (entries) {
+      var box = entries[0].contentRect;
+      if (box.width < 1 || box.height < 1) return;
+      var width = Math.round(box.width), height = Math.round(box.height);
+      if (canvas.width === width && canvas.height === height) return;
+      canvas.width = width;
+      canvas.height = height;
+      scheduleRender();
+    }) : null;
+    if (resizeObserver) resizeObserver.observe(canvas);
 
     function render() {
       rafId = null;
@@ -300,6 +312,7 @@
     }
 
     function destroy() {
+      if (resizeObserver) resizeObserver.disconnect();
       if (rafId) {
         window.cancelAnimationFrame(rafId);
         rafId = null;
@@ -316,6 +329,83 @@
       destroy: destroy,
       prefersReducedMotion: prefersReducedMotion
     };
+  }
+
+  function createPlaybackRenderer(canvas, options) {
+    var opts = options || {};
+    var samples = opts.samples || [], fs = opts.sampleRateHz || 360;
+    if (!Array.isArray(samples) || samples.length < 2 || !samples.every(Number.isFinite) || !Number.isFinite(fs) || fs <= 0) {
+      throw new Error("Invalid ECG playback samples");
+    }
+    var position = 0, playing = false, destroyed = false, raf = null, lastTime = null;
+    var windowSize = fs * 6, minV = Infinity, maxV = -Infinity;
+    samples.forEach(function (v) { minV = Math.min(minV, v); maxV = Math.max(maxV, v); });
+
+    function render() {
+      var end = Math.floor(position), start = Math.floor(Math.max(0, end - 1) / windowSize) * windowSize;
+      var chunk = samples.slice(start, end);
+      drawStatic(canvas, { samples: chunk, sampleRateHz: fs, sampleSpan: windowSize,
+        minV: minV, maxV: maxV, label: opts.label, unit: "mV", emptyText: opts.emptyText });
+      if (chunk.length > 1) {
+        var ctx = canvas.getContext("2d"), x = ((chunk.length - 1) / (windowSize - 1)) * canvas.width;
+        ctx.strokeStyle = "rgba(232, 255, 247, 0.75)";
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, 32); ctx.lineTo(x, canvas.height - 26); ctx.stroke();
+      }
+      if (opts.onProgress) opts.onProgress({ position: position, total: samples.length, playing: playing });
+    }
+
+    function pause() {
+      playing = false;
+      if (raf !== null) window.cancelAnimationFrame(raf);
+      raf = null; lastTime = null;
+      if (!destroyed) render();
+    }
+
+    function tick(now) {
+      raf = null;
+      if (destroyed || !playing) return;
+      if (!canvas.isConnected) { destroy(); return; }
+      if (lastTime !== null) position = Math.min(samples.length, position + Math.max(0, now - lastTime) * fs / 1000);
+      lastTime = now;
+      if (position >= samples.length) playing = false;
+      render();
+      if (playing) raf = window.requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (destroyed || playing) return;
+      if (position >= samples.length) position = 0;
+      playing = true; lastTime = null;
+      render(); raf = window.requestAnimationFrame(tick);
+    }
+
+    function seek(sampleIndex) {
+      if (destroyed || !Number.isFinite(sampleIndex)) return;
+      position = Math.max(0, Math.min(samples.length, sampleIndex));
+      lastTime = null;
+      render();
+    }
+
+    function visibility() { if (document.hidden) pause(); }
+    document.addEventListener("visibilitychange", visibility);
+    var observer = typeof ResizeObserver === "function" ? new ResizeObserver(function () {
+      if (destroyed) return;
+      var box = canvas.getBoundingClientRect();
+      if (box.width > 0 && box.height > 0) {
+        canvas.width = Math.round(box.width); canvas.height = Math.round(box.height); render();
+      }
+    }) : null;
+    if (observer) observer.observe(canvas);
+
+    function destroy() {
+      destroyed = true; pause();
+      if (observer) observer.disconnect();
+      document.removeEventListener("visibilitychange", visibility);
+    }
+
+    render();
+    return { play: play, pause: pause, seek: seek, destroy: destroy };
   }
 
   function generateSyntheticBeat(length) {
@@ -344,6 +434,7 @@
   window.ECG_CANVAS = {
     drawStatic: drawStatic,
     createLiveRenderer: createLiveRenderer,
+    createPlaybackRenderer: createPlaybackRenderer,
     generateSyntheticBeat: generateSyntheticBeat,
     prefersReducedMotion: prefersReducedMotion
   };

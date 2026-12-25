@@ -8,6 +8,10 @@ import numpy as np
 
 from application.config import Config
 
+BUNDLED_MODEL_PATH = Path(__file__).resolve().parents[2] / "models" / "model_int8.onnx"
+BUNDLED_MODEL_VERSION = "mitbih-seed42-cnn12-atomic-int8"
+BUNDLED_MODEL_SHA256 = "e9477f84f9e47347f187fabb0d4986386399283a1c2a42176ad96c6faf919535"
+
 LABELS = ["N", "S", "V", "F", "Q"]
 PREPROCESSING = "1080sample360Hz runtime helpers;187sampleminmax"
 RESEARCH_LIMIT = "Research only; zero recall S/F/Q (support S=181,F=4,Q=2); inadequate five-class clinical detection. No normal-health assurance."

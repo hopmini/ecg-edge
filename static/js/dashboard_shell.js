@@ -1,6 +1,19 @@
 (function () {
   "use strict";
 
+  if (window.ECG_I18N) window.ECG_I18N.extend({
+    vi: {
+      "shell.guide": "Hướng dẫn chạy demo",
+      "shell.research": "Phiên bản nghiên cứu",
+      "shell.disclaimer": "ECG Edge Cloud · Công cụ nghiên cứu, không thay thế chẩn đoán hoặc xử trí cấp cứu."
+    },
+    en: {
+      "shell.guide": "Demo guide",
+      "shell.research": "Research edition",
+      "shell.disclaimer": "ECG Edge Cloud · Research tool, not a substitute for diagnosis or emergency care."
+    }
+  });
+
   var DEMO_PASSWORDS = {
     monitor: "monitor123",
     admin: "admin123"
@@ -14,6 +27,8 @@
     tabContainer: null,
     feedbackEl: null,
     topbarTitleEl: null,
+    pageTitleEl: null,
+    pageDescriptionEl: null,
     wsPillEl: null,
     wsLabelEl: null,
     wsDotEl: null,
@@ -317,6 +332,9 @@
     if (shellState.topbarTitleEl) {
       shellState.topbarTitleEl.textContent = getTabTitle(target);
     }
+    if (shellState.pageTitleEl) shellState.pageTitleEl.textContent = getTabTitle(target);
+    if (shellState.pageDescriptionEl) shellState.pageDescriptionEl.textContent = target.descriptionKey ? getT()(target.descriptionKey) : "";
+    shellState.root.dataset.activeTab = target.id;
 
     if (!opts || opts.updateUrl !== false) {
       try {
@@ -535,6 +553,11 @@
     shellState.userMetaEl = userMetaEl;
 
     var footerEl = UI.el("div", { className: "sidebar-footer" }, [
+      UI.el("a", { href: "/guide", className: "sidebar-guide" }, [
+        UI.icon("file-text", 16),
+        UI.el("span", { "data-i18n": "shell.guide", textContent: t("shell.guide") }),
+        UI.icon("external-link", 14)
+      ]),
       UI.el("div", { className: "sidebar-user-card" }, [
         UI.el("span", { className: "user-avatar", textContent: UI.getInitials(user.full_name, user.username) }),
         UI.el("div", { className: "sidebar-user-info" }, [
@@ -705,6 +728,10 @@
       "aria-live": "polite"
     });
     var tabContainer = UI.el("div", { id: "shell-tab-content" });
+    var pageTitle = UI.el("h2", { className: "workspace-title" });
+    var pageDescription = UI.el("p", { className: "workspace-description" });
+    shellState.pageTitleEl = pageTitle;
+    shellState.pageDescriptionEl = pageDescription;
 
     shellState.sidebarEl = sidebar;
     shellState.backdropEl = backdrop;
@@ -713,7 +740,15 @@
 
     var mainArea = UI.el("div", { className: "app-main" }, [
       topbar,
-      UI.el("div", { className: "app-content" }, [feedback, tabContainer])
+      UI.el("div", { className: "app-content" }, [
+        UI.el("div", { className: "workspace-heading" }, [
+          UI.el("div", null, [pageTitle, pageDescription]),
+          UI.el("span", { className: "research-label", "data-i18n": "shell.research", textContent: getT()("shell.research") }, null)
+        ]),
+        feedback,
+        tabContainer,
+        UI.el("p", { className: "workspace-disclaimer", "data-i18n": "shell.disclaimer", textContent: getT()("shell.disclaimer") })
+      ])
     ]);
 
     root.appendChild(UI.el("div", { className: "app-shell" }, [backdrop, sidebar, mainArea]));
@@ -809,6 +844,8 @@
       if (labelSpan) labelSpan.textContent = getTabTitle(tab);
       if (tab.id === shellState.activeTabId && shellState.topbarTitleEl) {
         shellState.topbarTitleEl.textContent = getTabTitle(tab);
+        shellState.pageTitleEl.textContent = getTabTitle(tab);
+        shellState.pageDescriptionEl.textContent = tab.descriptionKey ? t(tab.descriptionKey) : "";
       }
     });
     if (shellState.sidebarEl) {

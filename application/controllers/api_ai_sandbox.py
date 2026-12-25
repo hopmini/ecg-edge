@@ -9,17 +9,28 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.orm import Session
 
+from application.config import Config
 from application.database import get_db
 from application.models import AIAnalysisJob, MonitoringSession, User
 from application.services.access_service import get_patient, patient_ids
 from application.services.auth_service import get_current_user, require_roles
 from application.services.ai_analysis_service import analyze_samples, create_job, job_file, safe_job
 from application.services.ecg_inference_service import get_inference_engine
+from application.services.groq_ecg_service import explain_ecg, groq_status
 from application.services.model_registry_service import sha256_file
 from jobs.wearable_simulator import generate_synthetic_beat
 
 router = APIRouter(prefix="/api/v1/ai", tags=["ai-sandbox"])
 Sample = Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-100, le=100)]
+
+
+@router.get("/runtime")
+def analysis_runtime(_: User = Depends(require_roles("admin", "monitor"))):
+    return {**get_inference_engine().runtime_status(), "scope": "cloud_analysis",
+            "decision_rules": {"bpm_low_default": Config.DEFAULT_BPM_LOW,
+                "bpm_high_default": Config.DEFAULT_BPM_HIGH, "poor_signal_below": 0.4,
+                "wearer_thresholds_override_defaults": True},
+            "confidence_calibrated": False, "groq": groq_status()}
 
 
 class ECGAnalyzeRequest(BaseModel):
@@ -101,6 +112,11 @@ def analyze_ecg_sandbox(body: ECGAnalyzeRequest):
     return result
 
 
+@router.post("/explain")
+def explain_sandbox(body: ECGAnalyzeRequest, user: User = Depends(require_roles("admin", "monitor"))):
+    return explain_ecg(analyze_ecg_sandbox(body), user.id)
+
+
 
 
 
@@ -150,6 +166,14 @@ def list_analysis_jobs(db: Session = Depends(get_db), user: User = Depends(get_c
 @router.get("/jobs/{job_id}")
 def analysis_job(job_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return safe_job(_job(db, user, job_id), include_result=True)
+
+
+@router.post("/jobs/{job_id}/explain")
+def explain_job(job_id: str, db: Session = Depends(get_db), user: User = Depends(require_roles("admin", "monitor"))):
+    row = _job(db, user, job_id)
+    if row.state != "completed" or row.result_json is None:
+        raise HTTPException(409, "Phân tích ECG chưa hoàn tất.")
+    return explain_ecg({**row.result_json, "input": {"source": "uploaded"}}, user.id)
 
 
 @router.get("/jobs/{job_id}/waveform")

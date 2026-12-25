@@ -45,7 +45,7 @@ class Config:
     EDGE_MODE = os.getenv("EDGE_MODE", "edge")  # "edge" | "cloud_only"
     ECG_SAMPLE_RATE = int(os.getenv("ECG_SAMPLE_RATE", "360"))
     ECG_MODEL_PATH = os.getenv(
-        "ECG_MODEL_PATH", join(BASE_DIR, "data", "models", "ecg_cnn_int8.onnx")
+        "ECG_MODEL_PATH", join(BASE_DIR, "models", "model_int8.onnx")
     )
     MODEL_RESEARCH_DIR = os.getenv("MODEL_RESEARCH_DIR", join(BASE_DIR, "data", "research"))
     MODEL_SOURCE_DIR = os.getenv("MODEL_SOURCE_DIR", join(BASE_DIR, "data", "mitbih"))
@@ -55,6 +55,8 @@ class Config:
     AI_JOB_STORAGE_PATH = os.getenv("AI_JOB_STORAGE_PATH", join(BASE_DIR, "data", "ai_jobs"))
     AI_JOB_TIMEOUT_SECONDS = 30
     AI_JOB_MAX_PENDING = 8
+    GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+    GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b").strip()
     EDGE_OFFLINE_DB_PATH = os.getenv(
         "EDGE_OFFLINE_DB_PATH", join(BASE_DIR, "data", "edge_offline_buffer.db")
     )

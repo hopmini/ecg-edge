@@ -51,7 +51,21 @@ const writes = process.env.ECG_TEST_WRITES === '1';
     await page.unroute('**/api/v1/triage', slow);
     checks.push('late tab response');
     await tab('triage');
+    await page.locator('.waveform-inspector canvas').first().waitFor();
+    const wearerSelect = page.getByLabel('Chọn người đeo', { exact: true });
+    assert(await wearerSelect.inputValue(), 'first scoped wearer opens automatically');
+    const wearerOptions = await wearerSelect.locator('option').evaluateAll(options => options.map(o => o.value));
+    if (wearerOptions.length > 1) {
+      await wearerSelect.selectOption(wearerOptions[1]);
+      await page.waitForFunction(() => {
+        const select = document.querySelector('.wearer-select');
+        return select && document.querySelector('.waveform-inspector .card-header p').textContent === select.selectedOptions[0].textContent;
+      });
+    }
+    assert(await page.locator('.waveform-inspector canvas').first().evaluate(e => e.width >= 1000));
+    checks.push('automatic scoped waveform and wearer selector');
     await page.locator('#shell-tab-content table tbody tr').first().click();
+    await page.waitForFunction(() => document.querySelector('.triage-table tbody tr')?.classList.contains('row-selected'));
     await page.locator('.inspector-panel canvas').first().waitFor();
     const liveCanvas = await page.locator('.inspector-panel canvas').first().elementHandle();
     await event('alert', {});
@@ -109,7 +123,8 @@ const writes = process.env.ECG_TEST_WRITES === '1';
     await page.waitForTimeout(1200);
     assert.equal(await page.getByLabel('Loại cảnh báo', { exact: true }).inputValue(), 'BRADY');
     const classes = await page.locator('.split-workspace > .card table button').allTextContents();
-    assert(classes.length > 0 && classes.every(c => c === 'BRADY'));
+    const expectedClasses = await page.evaluate(() => ECG_API.get('/api/v1/alerts?beat_class=BRADY&limit=50').then(r => r.objects.map(a => a.beat_class)));
+    assert.deepEqual(classes, expectedClasses);
     await page.unroute('**/api/v1/alerts?*', slowFilter);
     checks.push('late filter response');
 
@@ -149,6 +164,21 @@ const writes = process.env.ECG_TEST_WRITES === '1';
     }
     await noVisibleErrors();
     checks.push('five scope tabs and technical sections');
+    await tab('triage');
+    await page.locator('.waveform-inspector canvas').first().waitFor();
+    for (const width of [1440, 1024, 768, 375]) {
+      await page.setViewportSize({ width, height: 1000 });
+      await page.waitForFunction(() => {
+        const canvas = document.querySelector('.live-waveform canvas');
+        return canvas && Math.abs(canvas.width - canvas.clientWidth) <= 1;
+      });
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'page overflow at ' + width);
+    }
+    await page.locator('.topbar-menu-btn').click();
+    await page.locator('[data-tab-id=alerts]').click();
+    await page.getByLabel('Loại cảnh báo', { exact: true }).waitFor();
+    assert.equal(await page.locator('.app-sidebar.open').count(), 0, 'mobile navigation closes after selecting tab');
+    checks.push('responsive workspace and mobile navigation');
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ pass: true, writes, checks, errors }, null, 2));
   } finally { await browser.close(); }

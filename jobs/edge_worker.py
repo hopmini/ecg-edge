@@ -383,6 +383,7 @@ class EdgeNodeProcessor:
                     "sqi_score": analysis["sqi_score"], "sqi_status": analysis["sqi_status"], "hrv": hrv,
                     "edge_inference_ms": inference_ms, "edge_cpu_pct": cpu, "edge_ram_mb": ram,
                     "model_version": runtime_version or "not_run",
+                    "model_backend": runtime_backend or "unspecified",
                     "waveform_preview": [float(x) for x in window[-360:]], "is_abnormal": anomaly is not None}
             try:
                 self.offline_store.persist_packet(data, raw_payload_bytes, events, alert, preview)

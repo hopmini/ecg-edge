@@ -135,7 +135,7 @@ def _insert_ecg_alert(db, payload, event, patient, segment):
         ingest_event_id=event.id, segment_id=segment.id if segment else None,
         sampled_at=event.sampled_at, received_at=event.received_at,
         occurred_at=event.sampled_at,
-        origin="rule" if payload["beat_class"] in ("BRADY", "TACHY", "AFIB_SUSPECT", "POOR_SIGNAL") else "ai",
+        origin="ai" if payload["beat_class"] in ("S", "V", "F", "Q") and payload.get("model_backend") == "onnxruntime" else "rule",
         device_code=payload["device_code"],
         edge_node_code=payload["edge_node_code"],
         processing_mode=payload.get("processing_mode", "edge"),

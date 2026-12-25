@@ -20,7 +20,7 @@ bash run.sh stop
 
 Không xóa `.local-runtime`: thư mục chứa DB, ECG, credentials và bộ đệm. Không đưa `.env`, `.venv`, `.local-runtime`, dữ liệu hoặc secret lên Git. Script không reset dữ liệu để sửa lỗi; khi port đã lưu bị ứng dụng khác chiếm, dừng ứng dụng đó hoặc chỉnh đúng port trong cấu hình riêng rồi chạy lại. PostgreSQL đã khởi động có thể còn chạy khi bước ứng dụng lỗi; dùng lệnh stop ở trên sau khi kiểm log.
 
-Demo synthetic không cần model, dataset, Torch, Node.js hoặc thiết bị ECG. Không có artifact đã duyệt thì UI/API phải ghi heuristic fallback; train/benchmark nghiên cứu theo RESEARCH là bước riêng. Windows chưa có WSL2: cài Ubuntu 24.04 bằng WSL và hoàn tất reboot/tạo tài khoản Ubuntu trước. macOS/Windows thuần không được script tự chuyển đổi OS.
+Demo kèm model CNN INT8 trong `models/`, có checksum và model card. Không cần dataset, Torch, Node.js, API key AI hoặc thiết bị ECG để suy luận. Thiếu/hỏng artifact thì UI/API ghi heuristic fallback. Huấn luyện và benchmark theo RESEARCH là bước riêng; model hiện có recall S/F/Q bằng 0 trên đánh giá cũ, không đủ tin cậy lâm sàng. Windows chưa có WSL2: cài Ubuntu 24.04 bằng WSL và hoàn tất reboot/tạo tài khoản Ubuntu trước. macOS/Windows thuần không được script tự chuyển đổi OS.
 
 Các mục bên dưới là cách cài **thủ công**, dành cho người muốn quản lý DB và môi trường riêng.
 
@@ -92,7 +92,7 @@ set +a
 bash scripts/start_all.sh
 ```
 
-Supervisor tự chạy migration trước seed, khởi động Redis AOF Unix socket riêng rồi API, Edge, scanner, simulator. Nó tạo JWT/Edge/diagnostic key riêng trong `RUNTIME_DIR/credentials.json` mode0600; không in hoặc đưa file này lên Git. Local supervisor ép notification sink, không gọi nhà cung cấp bên ngoài.
+Supervisor tự chạy migration trước seed, khởi động Redis AOF Unix socket riêng rồi API, Edge, scanner, simulator. Nó tạo JWT/Edge/diagnostic key riêng trong `RUNTIME_DIR/credentials.json` mode0600; không in hoặc đưa file này lên Git. Local supervisor ép notification sink. Riêng Groq là tùy chọn gọi ra ngoài khi người dùng bấm **Phân tích bằng Groq** và backend có `GROQ_API_KEY`; xem [AI_DETECTION](AI_DETECTION.md#groq-api-tùy-chọn). Key Groq không được chuyển cho Redis/Edge/scanner/simulator.
 
 Không đặt `REDIS_URI` nếu muốn Redis riêng. Nếu cố ý dùng Redis có sẵn, script chỉ probe, không đổi cấu hình/flush/dừng broker đó. Không dùng `PGSERVICE`, `PGHOSTADDR` hoặc URI nhiều host để lách kiểm DB local.
 
@@ -151,7 +151,7 @@ Không có downgrade tái dựng dữ liệu đã xóa: muốn quay lại phải
 
 Đọc [LOCAL_OPERATION.md](LOCAL_OPERATION.md) phần Backup and restore. Công cụ `scripts/backup_restore.py` chỉ nhận nguồn/đích local rõ ràng, đích DB rỗng và root mới trong `/tmp`; không drop/reset DB. Dừng runtime trước khi cần checkpoint các thành phần. Bundle gồm DB và file được tham chiếu, không gồm Redis backlog hoặc credentials; không gọi đây là snapshot phân tán nguyên tử.
 
-Chuyển **source sạch** và chuyển **dữ liệu private** là hai việc riêng. Nếu chỉ cần demo máy mới, seed từ đầu. Nếu muốn model CNN giống máy cũ, chuyển artifact đã duyệt cùng manifest/hash theo RESEARCH; thiếu model phải báo fallback. Không tự chọn model từ một file ONNX không có provenance.
+Chuyển **source sạch** và chuyển **dữ liệu private** là hai việc riêng. Nếu chỉ cần demo máy mới, seed từ đầu và dùng model INT8 đã xác minh trong `models/`. Với model quản lý qua registry, chuyển artifact đầy đủ cùng manifest/hash theo RESEARCH. Thiếu model phải báo fallback; không tự chọn ONNX không có provenance.
 
 ## 8. Docker Compose phụ trợ
 

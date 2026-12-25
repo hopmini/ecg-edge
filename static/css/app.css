@@ -43,7 +43,7 @@ body[data-portal="research"] {
 h1, h2, h3, h4, h5, h6 {
   margin: 0;
   font-family: var(--font-sans);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-fg);
   line-height: 1.25;
 }
@@ -885,16 +885,16 @@ textarea:focus {
 }
 
 .data-table th {
-  padding: 10px 12px;
+  padding: 12px 16px;
   background-color: var(--color-surface-subtle);
   color: var(--color-fg);
-  font-weight: 700;
+  font-weight: 500;
   border-bottom: 1px solid var(--color-border-strong);
   white-space: nowrap;
 }
 
 .data-table td {
-  padding: 10px 12px;
+  padding: 16px;
   border-bottom: 1px solid var(--color-border);
   vertical-align: middle;
 }
@@ -1139,7 +1139,7 @@ textarea:focus {
   border-radius: var(--radius-card);
   overflow: hidden;
   background-color: var(--color-canvas-bg);
-  border: 1px solid rgba(34, 211, 238, 0.24);
+  border: 1px solid var(--color-border);
 }
 
 .ecg-canvas {

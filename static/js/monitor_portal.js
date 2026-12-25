@@ -28,20 +28,69 @@
       "monitor.received_time": "Cloud nhận lúc",
       "monitor.delayed_data": "Dữ liệu đến muộn · xem thời gian gốc",
       "monitor.research_result": "Kết quả nghiên cứu, không phải chẩn đoán",
+      "monitor.ai_runtime": "Bộ phân tích ECG tại Cloud",
+      "monitor.replay_title": "Phát lại bản ghi ECG",
+      "monitor.replay_note": "Sóng lấy từ đúng dữ liệu đã gửi · 360 Hz · tốc độ 1× · không phải đo trực tiếp. Tiến độ phát sóng độc lập với tiến độ phân tích AI.",
+      "monitor.replay_play": "Phát sóng",
+      "monitor.replay_pause": "Tạm dừng",
+      "monitor.replay_restart": "Phát lại từ đầu",
+      "monitor.replay_seek": "Vị trí phát bản ghi ECG",
+      "monitor.replay_ready": "Bấm Phát sóng để xem bản ghi",
+      "monitor.replay_loading": "Đang đọc sóng từ file đã lưu…",
+      "monitor.groq_title": "Giải thích ECG bằng Groq",
+      "monitor.groq_action": "Phân tích bằng Groq",
+      "monitor.groq_loading": "Groq đang phân tích…",
+      "monitor.groq_privacy": "Khi bấm, chỉ số ECG và nhãn nhịp được gửi tới Groq. Không gửi tên, ID, ghi chú hoặc sóng thô. Kết quả hỗ trợ nghiên cứu, có thể sai; không thay đổi cảnh báo gốc.",
+      "monitor.groq_evidence": "Bằng chứng được giải thích",
+      "monitor.groq_checks": "Kiểm tra tiếp theo",
+      "monitor.groq_limits": "Giới hạn",
+      "monitor.groq_configured": "Groq đã cấu hình · kết nối được kiểm tra khi bấm phân tích",
+      "monitor.groq_missing": "Groq chưa cấu hình · thêm GROQ_API_KEY tại backend",
+      "monitor.edge_ai_wait": "AI tại Edge: chờ gói tín hiệu để xác minh bộ suy luận",
+      "monitor.edge_ai": "Bộ suy luận tại Edge",
+      "monitor.ai_loaded": "Mô hình ONNX đang hoạt động",
+      "monitor.ai_fallback": "Đang dùng heuristic, chưa chạy mô hình AI",
+      "monitor.ai_limit": "Model nghiên cứu MIT-BIH: recall S/F/Q bằng 0 trên tập kiểm thử cũ. Không dùng để loại trừ bệnh; điểm mô hình chưa được hiệu chuẩn xác suất.",
+      "monitor.ai_rules": "AI phân loại hình thái nhịp. Luật BPM và SQI vẫn phát hiện nhịp nhanh/chậm, tín hiệu kém. Phân tích file không tự tạo cảnh báo cho người đeo.",
 
-      "monitor.portal_subtitle": "ECG trực tiếp · SQI · Cảnh báo · Thiết bị & phiên đo",
-      "monitor.group_clinical": "Theo dõi & phân loại",
-      "monitor.group_care": "Người đeo & thiết bị",
+      "monitor.portal_subtitle": "Trung tâm điều khiển",
+      "monitor.group_clinical": "Giám sát",
+      "monitor.group_care": "Hạ tầng",
       "monitor.group_tools": "Dữ liệu & nghiên cứu",
 
-      "monitor.tab_research": "Thực nghiệm Edge / Cloud",
-      "monitor.tab_triage": "Phân loại & ECG trực tiếp",
+      "monitor.tab_research": "Thực nghiệm",
+      "monitor.tab_triage": "Giám sát ECG",
       "monitor.tab_alerts": "Cảnh báo ECG",
-      "monitor.tab_schedule": "Người đeo, thiết bị & Edge",
+      "monitor.tab_schedule": "Thiết bị & người đeo",
       "monitor.tab_patients": "Người đeo & ngưỡng BPM",
-      "monitor.tab_ailab": "Nguồn ECG & phân tích",
+      "monitor.tab_ailab": "Dữ liệu & phân tích",
+      "monitor.desc_triage": "Theo dõi tín hiệu, kiểm tra chất lượng và ưu tiên sự kiện cần xem xét",
+      "monitor.desc_alerts": "Đối chiếu bằng chứng ECG, xác nhận và theo dõi xử lý cảnh báo",
+      "monitor.desc_schedule": "Quản lý nguồn thu, phiên đo và kết nối tới nút xử lý biên",
+      "monitor.desc_ailab": "Chọn dữ liệu mẫu hoặc tải ECG để kiểm tra kết quả phân tích",
+      "monitor.desc_research": "Đánh giá mô hình và so sánh xử lý tại Edge với Cloud",
+      "monitor.metric_scope": "Trong phạm vi được cấp quyền",
+      "monitor.metric_p0": "Cảnh báo mức nghiêm trọng",
+      "monitor.metric_p1": "Sự kiện cần xem xét",
+      "monitor.metric_fresh": "Cửa sổ cập nhật 30 giây",
+      "monitor.signal_quality": "Chất lượng tín hiệu",
+      "monitor.signal_sampled": "Lần đo gần nhất",
+      "monitor.signal_source": "Nguồn phiên đo",
+      "monitor.choose_wearer": "Chọn người đeo",
+      "monitor.synthetic": "Dữ liệu mô phỏng",
+      "monitor.queue_hint": "Chọn người đeo để xem tín hiệu và bằng chứng tương ứng",
+      "monitor.reason.critical_alert": "Có cảnh báo nghiêm trọng",
+      "monitor.reason.warning_alert": "Có cảnh báo cần xem xét",
+      "monitor.reason.delayed_critical_alert": "Cảnh báo nghiêm trọng đồng bộ muộn",
+      "monitor.reason.delayed_warning_alert": "Cảnh báo đồng bộ muộn",
+      "monitor.reason.unknown_no_active_session": "Chưa có phiên đo hoạt động",
+      "monitor.reason.unknown_no_data": "Chưa nhận được tín hiệu",
+      "monitor.reason.unknown_clock_skew": "Cần kiểm tra đồng hồ thiết bị",
+      "monitor.reason.unknown_stale_data": "Tín hiệu đã quá hạn cập nhật",
+      "monitor.reason.technical_poor_signal": "Chất lượng tín hiệu thấp",
+      "monitor.reason.monitored_no_new_event": "Chưa có sự kiện mới",
 
-      "monitor.kpi_total_patients": "Hồ sơ được phân công",
+      "monitor.kpi_total_patients": "Người đeo trong danh sách",
       "monitor.kpi_p0": "Ưu tiên P0 (Khẩn cấp)",
       "monitor.kpi_p1": "Ưu tiên P1 (Theo dõi)",
       "monitor.kpi_measured": "Có tín hiệu đo (<30s)",
@@ -56,15 +105,15 @@
       "monitor.triage_occurred": "Thời điểm sự cố",
       "monitor.triage_delayed": "Trễ đồng bộ",
       "monitor.triage_inspector": "Trình xem sóng ECG trực tiếp & lưu trữ",
-      "monitor.triage_select_hint": "Chọn một người bệnh trong bảng bên trái để xem sóng ECG trực tiếp và các đoạn sóng đã lưu.",
+      "monitor.triage_select_hint": "Chọn người đeo trong danh sách để xem sóng ECG và các đoạn đã lưu.",
       "monitor.triage_honesty_note": "Trạng thái có dữ liệu đo không đồng nghĩa sức khỏe bình thường; cần đối chiếu lâm sàng.",
-      "monitor.triage_live_stream": "Luồng xem trước ECG trực tiếp (WebSocket)",
+      "monitor.triage_live_stream": "Sóng ECG · Luồng trực tiếp",
       "monitor.triage_stored_segments": "Đoạn sóng ECG đã lưu",
       "monitor.triage_load_waveform": "Tải sóng",
       "monitor.triage_download_f32": "Tải .f32",
       "monitor.triage_patient_pdf": "Báo cáo PDF",
 
-      "monitor.demo_title": "Chèn sự kiện mô phỏng (Demo/Dev)",
+      "monitor.demo_title": "Kịch bản mô phỏng",
       "monitor.demo_device": "Mã thiết bị",
       "monitor.demo_event": "Loại sự kiện",
       "monitor.demo_duration": "Thời lượng (giây)",
@@ -164,19 +213,68 @@
       "monitor.received_time": "Cloud received at",
       "monitor.delayed_data": "Delayed data · check original time",
       "monitor.research_result": "Research result, not a diagnosis",
+      "monitor.ai_runtime": "Cloud ECG analysis engine",
+      "monitor.replay_title": "ECG recording playback",
+      "monitor.replay_note": "Waveform from the submitted samples · 360 Hz · 1× speed · recorded, not live. Playback progress is separate from AI analysis progress.",
+      "monitor.replay_play": "Play waveform",
+      "monitor.replay_pause": "Pause",
+      "monitor.replay_restart": "Restart playback",
+      "monitor.replay_seek": "ECG playback position",
+      "monitor.replay_ready": "Press Play waveform to view the recording",
+      "monitor.replay_loading": "Reading waveform from the stored file…",
+      "monitor.groq_title": "ECG explanation with Groq",
+      "monitor.groq_action": "Analyze with Groq",
+      "monitor.groq_loading": "Groq is analyzing…",
+      "monitor.groq_privacy": "Clicking sends ECG metrics and beat labels to Groq. No names, IDs, notes or raw waveforms. Research explanation may be wrong and never changes the original alert. Generated text is in Vietnamese.",
+      "monitor.groq_evidence": "Explained evidence",
+      "monitor.groq_checks": "Suggested checks",
+      "monitor.groq_limits": "Limitations",
+      "monitor.groq_configured": "Groq configured · connection checked when analysis is requested",
+      "monitor.groq_missing": "Groq not configured · set GROQ_API_KEY on the backend",
+      "monitor.edge_ai_wait": "Edge AI: waiting for a signal packet to verify inference",
+      "monitor.edge_ai": "Edge inference engine",
+      "monitor.ai_loaded": "ONNX model active",
+      "monitor.ai_fallback": "Heuristic active; AI model is not running",
+      "monitor.ai_limit": "MIT-BIH research model: S/F/Q recall is zero on the saved test set. Cannot rule out disease; model scores are not calibrated probabilities.",
+      "monitor.ai_rules": "AI classifies beat morphology. BPM and SQI rules still detect rate thresholds and poor signal. File analysis does not create wearer alerts.",
 
       "monitor.portal_title": "ECG monitoring & alerts",
-      "monitor.portal_subtitle": "Live ECG · SQI · Alerts · Devices & sessions",
+      "monitor.portal_subtitle": "Control center",
       "monitor.group_clinical": "Monitoring & triage",
       "monitor.group_care": "Wearers & devices",
-      "monitor.group_tools": "AI lab & assistant",
+      "monitor.group_tools": "Data & research",
 
-      "monitor.tab_research": "Edge / Cloud experiments",
-      "monitor.tab_triage": "Triage & live ECG",
+      "monitor.tab_research": "Experiments",
+      "monitor.tab_triage": "ECG monitoring",
       "monitor.tab_alerts": "ECG alerts",
       "monitor.tab_schedule": "Devices & sessions",
       "monitor.tab_patients": "Wearers & BPM thresholds",
-      "monitor.tab_ailab": "AI lab & jobs",
+      "monitor.tab_ailab": "Data & analysis",
+      "monitor.desc_triage": "Inspect signals, check quality and prioritize events for review",
+      "monitor.desc_alerts": "Review ECG evidence, acknowledge alerts and track resolution",
+      "monitor.desc_schedule": "Manage signal sources, measurement sessions and Edge connections",
+      "monitor.desc_ailab": "Choose sample data or upload ECG to inspect analysis results",
+      "monitor.desc_research": "Evaluate models and compare Edge with Cloud processing",
+      "monitor.metric_scope": "Within your authorized scope",
+      "monitor.metric_p0": "Critical ECG alerts",
+      "monitor.metric_p1": "Events requiring review",
+      "monitor.metric_fresh": "30-second freshness window",
+      "monitor.signal_quality": "Signal quality",
+      "monitor.signal_sampled": "Last measurement",
+      "monitor.signal_source": "Session source",
+      "monitor.choose_wearer": "Select wearer",
+      "monitor.synthetic": "Synthetic data",
+      "monitor.queue_hint": "Select a wearer to inspect their signal and evidence",
+      "monitor.reason.critical_alert": "Critical alert needs review",
+      "monitor.reason.warning_alert": "Warning needs review",
+      "monitor.reason.delayed_critical_alert": "Delayed critical alert",
+      "monitor.reason.delayed_warning_alert": "Delayed warning",
+      "monitor.reason.unknown_no_active_session": "No active session",
+      "monitor.reason.unknown_no_data": "No signal received",
+      "monitor.reason.unknown_clock_skew": "Check device clock",
+      "monitor.reason.unknown_stale_data": "Signal update overdue",
+      "monitor.reason.technical_poor_signal": "Poor signal quality",
+      "monitor.reason.monitored_no_new_event": "No new event",
 
       "monitor.kpi_total_patients": "Scoped patients",
       "monitor.kpi_p0": "Priority P0 (Critical)",
@@ -292,6 +390,9 @@
   }
 
   function fmtNull(val, unit) {
+    if (typeof val === "number" && Number.isFinite(val)) {
+      val = val.toLocaleString(I18N.getLang() === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: unit === "ms" ? 2 : 3 });
+    }
     return I18N.fmtNull(val, unit);
   }
 
@@ -335,6 +436,9 @@
 
 
     aiAnalysis: null,
+    aiAnalysisRequest: null,
+    aiReplay: null,
+    replayPlayers: [],
     aiJobs: [],
     aiJobsPollTimer: null,
 
@@ -517,22 +621,22 @@
       UI.el("div", { className: "kpi-card" }, [
         UI.el("span", { className: "kpi-label", textContent: t("monitor.kpi_total_patients") }),
         UI.el("span", { className: "kpi-value", textContent: String(rows.length) }),
-        UI.el("span", { className: "kpi-meta", textContent: "GET /api/v1/triage" })
+        UI.el("span", { className: "kpi-meta", textContent: t("monitor.metric_scope") })
       ]),
       UI.el("div", { className: "kpi-card" }, [
         UI.el("span", { className: "kpi-label", textContent: t("monitor.kpi_p0") }),
         UI.el("span", { className: "kpi-value", style: { color: p0Count > 0 ? "var(--color-danger)" : "var(--color-fg)" }, textContent: String(p0Count) }),
-        UI.el("span", { className: "kpi-meta", textContent: "Critical ECG" })
+        UI.el("span", { className: "kpi-meta", textContent: t("monitor.metric_p0") })
       ]),
       UI.el("div", { className: "kpi-card" }, [
         UI.el("span", { className: "kpi-label", textContent: t("monitor.kpi_p1") }),
         UI.el("span", { className: "kpi-value", style: { color: p1Count > 0 ? "var(--color-warn)" : "var(--color-fg)" }, textContent: String(p1Count) }),
-        UI.el("span", { className: "kpi-meta", textContent: "Warning ECG" })
+        UI.el("span", { className: "kpi-meta", textContent: t("monitor.metric_p1") })
       ]),
       UI.el("div", { className: "kpi-card" }, [
         UI.el("span", { className: "kpi-label", textContent: t("monitor.kpi_measured") }),
         UI.el("span", { className: "kpi-value", textContent: String(measuredCount) }),
-        UI.el("span", { className: "kpi-meta", textContent: "30s freshness window" })
+        UI.el("span", { className: "kpi-meta", textContent: t("monitor.metric_fresh") })
       ])
     ]);
 
@@ -570,7 +674,6 @@
 
     var srcSel = UI.el("select", {
       className: "select",
-      "aria-label": t("monitor.filter_source"),
       "aria-label": t("monitor.filter_source"),
       onChange: async function () {
         state.triageFilters.source = srcSel.value;
@@ -614,11 +717,15 @@
               r.delayed ? UI.el("span", { className: "badge badge-warn", style: { marginLeft: "6px" }, textContent: t("monitor.triage_delayed") }) : null
             ]),
             UI.el("td", null, [
-              UI.el("div", { style: { fontWeight: "700" }, textContent: r.full_name }),
+              UI.el("button", {
+                type: "button", className: "wearer-row-button", textContent: r.full_name,
+                "aria-pressed": isSelected ? "true" : "false",
+                onClick: function (event) { event.stopPropagation(); selectTriagePatient(r.patient_id); }
+              }),
               UI.el("div", { className: "mono text-xs muted", textContent: r.patient_code })
             ]),
             UI.el("td", null, [
-              UI.el("div", { className: "text-sm", textContent: r.reason || "--" }),
+              UI.el("div", { className: "text-sm", textContent: r.reason ? t("monitor.reason." + r.reason) : "--" }),
               r.source ? UI.el("span", { className: "text-xs muted", textContent: r.source }) : null
             ]),
             UI.el("td", null, makeBadge(fmtStatus(r.state), r.state)),
@@ -628,11 +735,13 @@
       ]));
     }
 
-    var triageTableCard = UI.el("div", { className: "card" }, [
+    var triageTableCard = UI.el("div", { className: "card triage-table" }, [
       UI.el("div", { className: "card-header" }, [
         UI.el("h2", { className: "card-title", textContent: t("monitor.triage_queue") }),
         UI.el("span", { className: "badge badge-neutral mono", textContent: String(rows.length) })
       ]),
+      UI.el("p", { className: "text-sm muted section-hint", textContent: t("monitor.queue_hint") }),
+      toolbar,
       tableCardBody
     ]);
 
@@ -650,9 +759,9 @@
       if (state.livePatientId !== selectedRow.patient_id || !state.liveRenderer) {
         destroyLiveRenderer();
         state.livePatientId = selectedRow.patient_id;
-        state.liveCanvas = UI.el("canvas", { className: "ecg-canvas", width: 640, height: 180 });
+        state.liveCanvas = UI.el("canvas", { className: "ecg-canvas", width: 1120, height: 300, role: "img", "aria-label": t("monitor.triage_live_stream") });
         state.liveRenderer = CANVAS.createLiveRenderer(state.liveCanvas, {
-          maxSamples: 720, sampleRateHz: 360, label: selectedRow.patient_code + " · Live"
+          maxSamples: 1440, sampleRateHz: 360, label: selectedRow.patient_code
         });
       }
       var liveCanvas = state.liveCanvas;
@@ -692,7 +801,7 @@
         ]);
       }
 
-      var storedCanvas = UI.el("canvas", { className: "ecg-canvas", width: 640, height: 180 });
+      var storedCanvas = UI.el("canvas", { className: "ecg-canvas", width: 1120, height: 260, role: "img", "aria-label": t("monitor.triage_stored_segments") });
       var wf = state.selectedSegmentWaveform;
       CANVAS.drawStatic(storedCanvas, {
         samples: wf && Array.isArray(wf.samples) ? wf.samples : [],
@@ -701,12 +810,21 @@
         label: wf ? (wf.kind || "Stored") : "Stored"
       });
 
+      var session = state.sessions.find(function (s) { return s.id === selectedRow.active_session_id; });
+      var wearerSelect = UI.el("select", {
+        className: "select wearer-select",
+        "aria-label": t("monitor.choose_wearer"),
+        onChange: function () { selectTriagePatient(wearerSelect.value); }
+      }, rows.map(function (r) {
+        return UI.el("option", { value: r.patient_id, selected: r.patient_id === selectedRow.patient_id, textContent: r.patient_code + " · " + r.full_name });
+      }));
       inspectorContent.push(
         UI.el("div", { className: "card-header", style: { marginBottom: 0 } }, [
           UI.el("div", null, [
-            UI.el("h3", { className: "card-title", textContent: selectedRow.patient_code + " · " + selectedRow.full_name }),
-            UI.el("p", { className: "text-xs muted", textContent: t("monitor.triage_honesty_note") })
+            UI.el("h3", { className: "card-title", textContent: t("monitor.triage_live_stream") }),
+            UI.el("p", { className: "text-xs muted", textContent: selectedRow.patient_code + " · " + selectedRow.full_name })
           ]),
+          wearerSelect,
           UI.el("button", {
             type: "button",
             className: "btn btn-outline btn-sm",
@@ -719,29 +837,38 @@
             }
           }, [UI.icon("download", 15), t("monitor.triage_patient_pdf")])
         ]),
-        UI.el("div", { className: "kv-list" }, [
+        UI.el("div", { className: "signal-readouts" }, [
           UI.el("div", { className: "kv-item" }, [
             UI.el("span", { className: "kv-label", textContent: t("monitor.triage_state") }),
             UI.el("span", { className: "kv-value" }, makeBadge(fmtStatus(selectedRow.state), selectedRow.state))
           ]),
           UI.el("div", { className: "kv-item" }, [
-            UI.el("span", { className: "kv-label", textContent: "Latest metric SQI" }),
-            UI.el("span", { className: "kv-value mono", textContent: selectedRow.latest_metric ? fmtNull(selectedRow.latest_metric.sqi) : t("common.na") })
+            UI.el("span", { className: "kv-label", textContent: t("monitor.signal_quality") + " · SQI" }),
+            UI.el("span", { className: "kv-value signal-sqi mono", textContent: selectedRow.latest_metric && selectedRow.latest_metric.sqi != null ? Math.round(selectedRow.latest_metric.sqi * 100) + "%" : "--" })
+          ]),
+          UI.el("div", { className: "kv-item" }, [
+            UI.el("span", { className: "kv-label", textContent: t("monitor.signal_source") }),
+            UI.el("span", { className: "kv-value", textContent: session ? (session.source === "synthetic" ? t("monitor.synthetic") : session.source) : "--" })
+          ]),
+          UI.el("div", { className: "kv-item" }, [
+            UI.el("span", { className: "kv-label", textContent: t("monitor.signal_sampled") }),
+            UI.el("span", { className: "kv-value mono", textContent: selectedRow.latest_metric && selectedRow.latest_metric.sampled_at ? fmtDate(selectedRow.latest_metric.sampled_at) : "--" })
           ])
         ]),
-        UI.el("div", null, [
-          UI.el("div", { className: "form-label", style: { marginBottom: "6px" }, textContent: t("monitor.triage_live_stream") }),
-          UI.el("div", { className: "ecg-canvas-wrap" }, liveCanvas)
+        UI.el("div", { className: "live-waveform" }, [
+          UI.el("div", { className: "ecg-canvas-wrap" }, liveCanvas),
+          UI.el("p", { className: "signal-footnote", "data-edge-model": "true", textContent: t("monitor.edge_ai_wait") }),
+          UI.el("p", { className: "signal-footnote", textContent: t("monitor.triage_honesty_note") })
         ]),
-        UI.el("div", null, [
-          UI.el("div", { className: "form-label", style: { marginBottom: "6px" }, textContent: t("monitor.triage_stored_segments") }),
+        UI.el("details", { className: "stored-waveforms" }, [
+          UI.el("summary", { textContent: t("monitor.triage_stored_segments") + " · " + state.triageSegments.length }),
           segControls || UI.el("p", { className: "text-sm muted", textContent: t("common.none") }),
           UI.el("div", { className: "ecg-canvas-wrap", style: { marginTop: "8px" } }, storedCanvas)
         ])
       );
     }
 
-    var inspectorPanel = UI.el("div", { className: "inspector-panel" }, inspectorContent);
+    var inspectorPanel = UI.el("div", { className: "inspector-panel waveform-inspector" }, inspectorContent);
 
     // Demo Injection Toolbar
     var activeSyntheticSessions = state.sessions.filter(function (s) { return s.status === "active" && s.source === "synthetic"; });
@@ -863,9 +990,12 @@
     ]);
 
     container.appendChild(kpiGrid);
-    container.appendChild(toolbar);
-    container.appendChild(UI.el("div", { className: "split-workspace" }, [triageTableCard, inspectorPanel]));
-    container.appendChild(demoCard);
+    container.appendChild(inspectorPanel);
+    container.appendChild(triageTableCard);
+    container.appendChild(UI.el("details", { className: "demo-scenarios" }, [
+      UI.el("summary", null, [UI.icon("flask", 16), t("monitor.demo_title")]),
+      demoCard
+    ]));
   }
 
   // =========================================================================
@@ -1268,6 +1398,7 @@
         ]),
         UI.el("p", { textContent: d.anomaly_type }),
         UI.el("p", { className: "text-xs muted", textContent: t("monitor.research_result") }),
+        groqPanel("/api/v1/alerts/" + encodeURIComponent(d.id) + "/explain", {}),
         d.delayed ? UI.el("div", { className: "notice-banner", textContent: t("monitor.delayed_data") }) : null,
         UI.el("div", { className: "ecg-canvas-wrap" }, snapCanvas),
         UI.el("div", { className: "kv-list" }, [
@@ -1710,6 +1841,110 @@
   // =========================================================================
   // TAB 6: AI LAB & JOBS
   // =========================================================================
+  function stopPlayback() {
+    state.replayPlayers.forEach(function (player) { player.destroy(); });
+    state.replayPlayers = [];
+  }
+
+  function playbackPanel(samples, label, autoplay) {
+    var canvas = UI.el("canvas", { className: "ecg-canvas", width: 900, height: 260,
+      role: "img", "aria-label": t("monitor.replay_title") + " · " + label });
+    var toggle = UI.el("button", { type: "button", className: "btn btn-primary" });
+    var restart = UI.el("button", { type: "button", className: "btn btn-outline", textContent: t("monitor.replay_restart") });
+    var seek = UI.el("input", { type: "range", min: 0, max: samples.length, step: 1, value: 0, "aria-label": t("monitor.replay_seek") });
+    var time = UI.el("output", { "aria-live": "off" });
+    var playing = false;
+    var root = UI.el("section", { className: "ecg-playback", "data-ecg-playback": "", "data-recording": label }, [
+      UI.el("strong", { textContent: t("monitor.replay_title") + " · " + label }),
+      UI.el("p", { className: "text-sm muted", textContent: t("monitor.replay_note") }),
+      UI.el("div", { className: "ecg-canvas-wrap" }, canvas),
+      UI.el("div", { className: "ecg-playback-controls" }, [toggle, restart, seek, time])
+    ]);
+    var player = CANVAS.createPlaybackRenderer(canvas, { samples: samples, sampleRateHz: 360,
+      label: label, emptyText: t("monitor.replay_ready"), onProgress: function (progress) {
+        playing = progress.playing;
+        toggle.textContent = t(playing ? "monitor.replay_pause" : "monitor.replay_play");
+        seek.value = Math.floor(progress.position);
+        var text = (progress.position / 360).toFixed(1) + " / " + (progress.total / 360).toFixed(1) + " s";
+        time.textContent = text;
+        seek.setAttribute("aria-valuetext", text);
+        root.dataset.playing = String(playing);
+      } });
+    toggle.addEventListener("click", function () { if (playing) player.pause(); else player.play(); });
+    restart.addEventListener("click", function () { player.seek(0); player.play(); });
+    seek.addEventListener("input", function () { player.seek(Number(seek.value)); });
+    if (autoplay && !CANVAS.prefersReducedMotion()) window.requestAnimationFrame(function () { if (root.isConnected) player.play(); });
+    return { element: root, player: player };
+  }
+
+  async function storedPlayback(job, host) {
+    host.textContent = t("monitor.replay_loading");
+    var samples = [], total = null;
+    // ponytail: uploads are bounded to 216000 samples; load existing 10800-sample pages, no new endpoint.
+    try {
+      do {
+        var page = await API.get("/api/v1/ai/jobs/" + encodeURIComponent(job.id) + "/waveform?offset=" + samples.length + "&limit=10800");
+        if (!host.isConnected) return null;
+        if (!Array.isArray(page.samples) || page.offset !== samples.length || page.total_samples < 360 || page.total_samples > 216000 ||
+            !page.samples.length || (total !== null && total !== page.total_samples)) throw new Error(t("monitor.ai_file_error"));
+        total = page.total_samples;
+        samples = samples.concat(page.samples);
+      } while (samples.length < total);
+      if (samples.length !== total) throw new Error(t("monitor.ai_file_error"));
+      var playback = playbackPanel(samples, job.id.slice(0, 8), true);
+      UI.clear(host); host.appendChild(playback.element);
+      return playback.player;
+    } catch (err) {
+      if (host.isConnected) { host.textContent = err.message || t("monitor.ai_file_error"); host.setAttribute("role", "alert"); }
+      return null;
+    }
+  }
+
+  var groqRequests = new Map();
+
+  function groqPanel(endpoint, payload) {
+    var key = endpoint + JSON.stringify(payload);
+    if (!groqRequests.has(key)) {
+      groqRequests.set(key, { loading: false, result: null, error: "", draw: null });
+      if (groqRequests.size > 20) groqRequests.delete(groqRequests.keys().next().value);
+    }
+    var request = groqRequests.get(key);
+    var output = UI.el("div", { className: "form-stack", role: "status", "aria-live": "polite" });
+    var button = UI.el("button", {
+      type: "button", className: "btn btn-outline", textContent: t("monitor.groq_action"),
+      onClick: async function () {
+        if (request.loading) return;
+        request.loading = true;
+        request.error = "";
+        request.draw();
+        try { request.result = await API.post(endpoint, payload); }
+        catch (err) { request.error = err.message || t("error.generic"); }
+        finally { request.loading = false; request.draw(); }
+      }
+    });
+    request.draw = function () {
+      button.disabled = request.loading;
+      button.textContent = t(request.loading ? "monitor.groq_loading" : "monitor.groq_action");
+      output.setAttribute("aria-busy", String(request.loading));
+      UI.clear(output);
+      if (request.error) output.appendChild(UI.el("p", { className: "form-error", role: "alert", textContent: request.error }));
+      if (!request.result) return;
+      var result = request.result;
+      output.appendChild(UI.el("p", { className: "mono text-xs muted", textContent: result.provider + " · " + result.model }));
+      output.appendChild(UI.el("p", { textContent: result.explanation.summary }));
+      [["evidence", "monitor.groq_evidence"], ["suggested_checks", "monitor.groq_checks"], ["limitations", "monitor.groq_limits"]].forEach(function (item) {
+        output.appendChild(UI.el("strong", { textContent: t(item[1]) }));
+        output.appendChild(UI.el("ul", null, result.explanation[item[0]].map(function (text) { return UI.el("li", { textContent: text }); })));
+      });
+      output.appendChild(UI.el("p", { className: "text-sm muted", textContent: result.notice }));
+    };
+    request.draw();
+    return UI.el("section", { className: "form-stack", "data-groq-panel": "" }, [
+      UI.el("h4", { className: "form-label", textContent: t("monitor.groq_title") }),
+      UI.el("p", { className: "text-sm muted", textContent: t("monitor.groq_privacy") }), button, output
+    ]);
+  }
+
   function parseSamplesText(rawText) {
     var trimmed = (rawText || "").trim();
     if (!trimmed) return null;
@@ -1777,16 +2012,10 @@
             className: "btn btn-outline btn-sm",
             textContent: t("monitor.ai_view_waveform"),
             onClick: async function () {
-              try {
-                var wf = await API.get("/api/v1/ai/jobs/" + encodeURIComponent(job.id) + "/waveform?offset=0&limit=1080");
-                var cnv = UI.el("canvas", { className: "ecg-canvas", width: 720, height: 200 });
-                CANVAS.drawStatic(cnv, { samples: wf.samples || [], sampleRateHz: wf.sample_rate_hz || 360, label: "Job " + job.id.slice(0, 8) });
-                UI.openModal({
-                  title: t("monitor.ai_view_waveform") + " · " + job.id.slice(0, 8),
-                  size: "lg",
-                  body: UI.el("div", { className: "ecg-canvas-wrap" }, cnv)
-                });
-              } catch (err) { UI.toast(err.message || t("error.generic"), "error"); }
+              var host = UI.el("div"), player = null;
+              UI.openModal({ title: t("monitor.replay_title"), size: "lg", body: host,
+                onClose: function () { if (player) player.destroy(); } });
+              player = await storedPlayback(job, host);
             }
           }));
           if (job.state === "completed") {
@@ -1798,16 +2027,19 @@
                 try {
                   var detail = await API.get("/api/v1/ai/jobs/" + encodeURIComponent(job.id));
                   var r = detail.result || {};
+                  var host = UI.el("div"), player = null;
                   UI.openModal({
                     title: "Job Result · " + job.id.slice(0, 8),
                     size: "lg",
-                    body: UI.el("div", { className: "kv-list" }, [
+                    onClose: function () { if (player) player.destroy(); },
+                    body: UI.el("div", { className: "form-stack" }, [host, UI.el("div", { className: "kv-list" }, [
                       UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "BPM / SQI" }), UI.el("span", { className: "kv-value mono", textContent: fmtNull(r.bpm, "BPM") + " · " + fmtNull(r.sqi_score) })]),
                       UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "Inference ms" }), UI.el("span", { className: "kv-value mono", textContent: fmtNull(r.inference_ms, "ms") })]),
-                      UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "Diagnosis" }), UI.el("span", { className: "kv-value", textContent: (r.diagnosis && r.diagnosis.anomaly_type) || "--" })]),
+                      UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: t("monitor.research_result") }), UI.el("span", { className: "kv-value", textContent: (r.diagnosis && r.diagnosis.anomaly_type) || "--" })]),
                       UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "Data state" }), UI.el("span", { className: "kv-value", textContent: fmtNull(r.data_state) })])
-                    ])
+                    ]), groqPanel("/api/v1/ai/jobs/" + encodeURIComponent(job.id) + "/explain", {})])
                   });
+                  player = await storedPlayback(job, host);
                 } catch (err) { UI.toast(err.message || t("error.generic"), "error"); }
               }
             }));
@@ -1849,6 +2081,7 @@
 
   function renderAiLabView(container) {
     if (state.activeTab !== "ailab" || container !== SHELL.getTabContainer()) return;
+    stopPlayback();
     UI.clear(container);
 
     // Quick Sandbox
@@ -1863,6 +2096,7 @@
           sample_rate_hz: 360,
           unit: "mV"
         });
+        state.aiAnalysisRequest = { preset: preset, sample_rate_hz: 360, unit: "mV" };
         renderAiLabView(container);
       } catch (err) {
         sandboxErr.textContent = err.message || t("error.generic");
@@ -1892,6 +2126,7 @@
           sample_rate_hz: 360,
           unit: "mV"
         });
+        state.aiAnalysisRequest = { samples: samples, sample_rate_hz: 360, unit: "mV" };
         renderAiLabView(container);
       } catch (err) {
         sandboxErr.textContent = err.message || t("error.generic");
@@ -1902,25 +2137,18 @@
     var resultBlock = null;
     if (state.aiAnalysis) {
       var a = state.aiAnalysis;
-      var cnv = UI.el("canvas", { className: "ecg-canvas", width: 720, height: 200 });
-      CANVAS.drawStatic(cnv, {
-        samples: a.filtered_waveform || [],
-        rPeaks: a.r_peaks || [],
-        sampleRateHz: a.sample_rate_hz || 360,
-        bpm: a.bpm,
-        sqi: a.sqi_score,
-        beatClass: a.diagnosis && a.diagnosis.beat_class,
-        label: (a.input && a.input.preset) || "Uploaded"
-      });
+      var playback = playbackPanel(state.aiAnalysisRequest.samples || a.raw_waveform || [], (a.input && a.input.preset) || "Uploaded", true);
+      state.replayPlayers.push(playback.player);
       resultBlock = UI.el("div", { className: "form-stack", style: { marginTop: "12px" } }, [
-        UI.el("div", { className: "ecg-canvas-wrap" }, cnv),
+        playback.element,
         UI.el("div", { className: "kv-list" }, [
           UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "BPM / SQI" }), UI.el("span", { className: "kv-value mono", textContent: fmtNull(a.bpm, "BPM") + " · " + fmtNull(a.sqi_score) + " (" + fmtNull(a.sqi_status) + ")" })]),
           UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "HRV SDNN / RMSSD" }), UI.el("span", { className: "kv-value mono", textContent: fmtNull(a.hrv && a.hrv.sdnn_ms, "ms") + " / " + fmtNull(a.hrv && a.hrv.rmssd_ms, "ms") + " (" + fmtNull(a.hrv && a.hrv.status) + ")" })]),
           UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "Backend / Model / Time" }), UI.el("span", { className: "kv-value mono", textContent: fmtNull(a.backend) + " · " + fmtNull(a.model_version) + " · " + fmtNull(a.inference_ms, "ms") })]),
-          UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: "Diagnosis" }), UI.el("span", { className: "kv-value", textContent: (a.diagnosis && a.diagnosis.anomaly_type) || "--" })])
+          UI.el("div", { className: "kv-item" }, [UI.el("span", { className: "kv-label", textContent: t("monitor.research_result") }), UI.el("span", { className: "kv-value", textContent: (a.diagnosis && a.diagnosis.anomaly_type) || "--" })])
         ]),
-        a.notice ? UI.el("div", { className: "notice-banner", textContent: a.notice }) : null
+        a.notice ? UI.el("div", { className: "notice-banner", textContent: a.notice }) : null,
+        state.aiAnalysisRequest ? groqPanel("/api/v1/ai/explain", state.aiAnalysisRequest) : null
       ]);
     }
 
@@ -1984,6 +2212,20 @@
     });
 
     var jobsTable = UI.el("div", { id: "monitor-ai-jobs-table" });
+    var uploadReplay = UI.el("div", { "data-upload-replay": "" });
+    var uploadPlayer = null;
+    function showUploadReplay(autoplay) {
+      if (uploadPlayer) {
+        uploadPlayer.destroy();
+        state.replayPlayers = state.replayPlayers.filter(function (player) { return player !== uploadPlayer; });
+      }
+      UI.clear(uploadReplay);
+      if (!state.aiReplay) return;
+      var playback = playbackPanel(state.aiReplay.samples, state.aiReplay.label, autoplay);
+      uploadPlayer = playback.player;
+      state.replayPlayers.push(uploadPlayer);
+      uploadReplay.appendChild(playback.element);
+    }
     var jobsCard = UI.el("div", { className: "card" }, [
       UI.el("div", { className: "card-header" }, [
         UI.el("h2", { className: "card-title", textContent: t("monitor.ai_jobs_title") })
@@ -2025,7 +2267,10 @@
             try {
               var submitButton = jobsCard.querySelector("button.btn-accent");
               submitButton.disabled = true;
-              await API.post("/api/v1/ai/jobs", body);
+              var job = await API.post("/api/v1/ai/jobs", body);
+              var samples = parsed.kind === "samples" ? parsed.samples : parsed.csv.split(/\r?\n/).map(function (line) { return line.trim(); }).filter(function (line) { return line && line.toLowerCase() !== "mv"; }).map(Number);
+              state.aiReplay = { samples: samples, label: fn, jobId: job.id };
+              if (uploadReplay.isConnected) showUploadReplay(true);
               await fetchAiJobs();
               renderAiJobsTable(jobsTable);
             } catch (err) {
@@ -2037,11 +2282,27 @@
           }
         }, [UI.icon("upload", 15), t("monitor.ai_submit_job")])
       ]),
+      uploadReplay,
       jobsTable
     ]);
 
+    var runtimeBox = UI.el("div", { className: "notice-banner", role: "status", "aria-live": "polite", textContent: t("common.loading") });
+    container.appendChild(runtimeBox);
+    API.get("/api/v1/ai/runtime").then(function (runtime) {
+      if (!runtimeBox.isConnected) return;
+      UI.clear(runtimeBox);
+      runtimeBox.classList.add(runtime.backend === "onnxruntime" ? "ok" : "warn");
+      runtimeBox.appendChild(UI.el("div", { className: "form-stack" }, [
+        UI.el("strong", { textContent: t("monitor.ai_runtime") + " · " + t(runtime.backend === "onnxruntime" ? "monitor.ai_loaded" : "monitor.ai_fallback") }),
+        UI.el("span", { className: "mono text-xs", textContent: runtime.model_version + " · " + (runtime.checksum ? runtime.checksum.slice(0, 16) : "—") }),
+        UI.el("p", { className: "text-sm", textContent: t("monitor.ai_rules") }),
+        UI.el("p", { className: "text-sm", textContent: t(runtime.groq && runtime.groq.configured ? "monitor.groq_configured" : "monitor.groq_missing") }),
+        UI.el("p", { className: "text-sm", textContent: runtime.backend === "onnxruntime" ? t("monitor.ai_limit") : runtime.limitations })
+      ]));
+    }).catch(function (err) { runtimeBox.textContent = err.message || t("error.generic"); runtimeBox.classList.add("danger"); });
     container.appendChild(sandboxCard);
     container.appendChild(jobsCard);
+    showUploadReplay(false);
     renderAiJobsTable(jobsTable);
   }
 
@@ -2067,6 +2328,7 @@
   }
 
   async function loadAndRenderTab(tabId, container) {
+    stopPlayback();
     state.activeTab = tabId;
     window.ECG_TECH.stop();
     if (tabId !== "ailab") stopAiJobsPolling();
@@ -2075,6 +2337,11 @@
     try {
       if (tabId === "triage") {
         await fetchTriageData();
+        if (container !== SHELL.getTabContainer()) return;
+        if (!state.selectedTriagePatientId && state.triageRows.length) {
+          await selectTriagePatient(state.triageRows[0].patient_id);
+          return;
+        }
         renderTriageView(container);
       } else if (tabId === "alerts") {
         await fetchAlerts();
@@ -2120,6 +2387,8 @@
       }
       if (matchesPatient) {
         state.liveRenderer.pushFrame(frame);
+        var modelLabel = SHELL.getTabContainer().querySelector("[data-edge-model]");
+        if (modelLabel) modelLabel.textContent = t("monitor.edge_ai") + ": " + (frame.model_backend === "onnxruntime" ? "ONNX Runtime · " + frame.model_version : frame.model_backend === "heuristic_fallback" ? t("monitor.ai_fallback") : t("monitor.edge_ai_wait"));
       }
     });
     WS.on("alert", function () {
@@ -2150,11 +2419,11 @@
       portalSubtitleKey: "monitor.portal_subtitle",
       notificationsTabId: "alerts",
       tabs: [
-        { id: "triage", groupKey: "monitor.group_clinical", labelKey: "monitor.tab_triage", icon: "heart-pulse" },
-        { id: "alerts", groupKey: "monitor.group_clinical", labelKey: "monitor.tab_alerts", icon: "bell-ring" },
-        { id: "schedule", groupKey: "monitor.group_care", labelKey: "monitor.tab_schedule", icon: "server" },
-        { id: "ailab", groupKey: "monitor.group_tools", labelKey: "monitor.tab_ailab", icon: "flask" },
-        { id: "research", groupKey: "monitor.group_tools", labelKey: "monitor.tab_research", icon: "bar-chart" }
+        { id: "triage", groupKey: "monitor.group_clinical", labelKey: "monitor.tab_triage", descriptionKey: "monitor.desc_triage", icon: "heart-pulse" },
+        { id: "alerts", groupKey: "monitor.group_clinical", labelKey: "monitor.tab_alerts", descriptionKey: "monitor.desc_alerts", icon: "bell-ring" },
+        { id: "schedule", groupKey: "monitor.group_care", labelKey: "monitor.tab_schedule", descriptionKey: "monitor.desc_schedule", icon: "server" },
+        { id: "ailab", groupKey: "monitor.group_tools", labelKey: "monitor.tab_ailab", descriptionKey: "monitor.desc_ailab", icon: "flask" },
+        { id: "research", groupKey: "monitor.group_tools", labelKey: "monitor.tab_research", descriptionKey: "monitor.desc_research", icon: "bar-chart" }
       ],
       onReady: async function (user) {
         state.user = user;

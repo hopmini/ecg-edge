@@ -12,7 +12,8 @@ from application.database import get_db
 from application.models import ECGAlert, ECGSegment, AlertNotification
 from application.models.base import utcnow
 from application.models.model_user import AuditLog
-from application.services.auth_service import get_current_user
+from application.services.auth_service import get_current_user, require_roles
+from application.services.groq_ecg_service import explain_ecg
 from application.services.access_service import get_patient, patient_ids
 from application.services.ecg_segment_service import segment_metadata, utc
 
@@ -109,6 +110,17 @@ def get_alert_detail(alert_id: str, db=Depends(get_db), user=Depends(get_current
         notifs = notifs.filter_by(recipient_user_id=user.id, channel="in_app")
     data["notifications"] = [{key: getattr(row, key) for key in ("id", "channel", "status", "stage", "attempts", "last_safe_error")} for row in notifs.order_by(AlertNotification.created_at, AlertNotification.id).limit(200)]
     return data
+
+
+@router.post("/{alert_id}/explain")
+def explain_alert(alert_id: str, db=Depends(get_db), user=Depends(require_roles("admin", "monitor"))):
+    data = get_alert_detail(alert_id, db, user)
+    meta = (data.get("segment") or {}).get("analysis_json") or {}
+    return explain_ecg({"bpm": data.get("bpm"), "sqi_score": data.get("sqi_score"),
+        "hrv": {"sdnn_ms": data.get("hrv_sdnn_ms"), "rmssd_ms": data.get("hrv_rmssd_ms")},
+        "diagnosis": {"beat_class": data.get("beat_class"), "severity": data.get("severity")},
+        "input": {"source": (data.get("segment") or {}).get("source")},
+        "backend": meta.get("model_backend")}, user.id)
 
 
 class AlertAckBody(BaseModel):

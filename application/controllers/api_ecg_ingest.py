@@ -161,6 +161,7 @@ class LivePreviewPayload(CanonicalPayload):
     offline_queue_size: Annotated[int, Field(strict=True, ge=0, le=2147483647)] = 0
     model_version: Annotated[str, Field(max_length=64)] = "unspecified"
     waveform_preview: Samples = Field(default_factory=list)
+    model_backend: Literal["heuristic_fallback", "onnxruntime", "unspecified"] = "unspecified"
     is_abnormal: bool = False
 
 

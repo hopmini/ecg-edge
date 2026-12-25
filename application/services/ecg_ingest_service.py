@@ -187,6 +187,7 @@ def ingest_event(db, payload, stream_kind, key=None, request_size=None):
             alert_data = None
             if anomaly:
                 alert_payload = {**values, **anomaly, "processing_mode": "cloud_only", "bpm": analysis["bpm"],
+                    "model_backend": analysis_meta["model_backend"], "model_version": analysis_meta["model_version"],
                     "sqi_score": analysis["sqi_score"], "hrv_sdnn_ms": analysis["hrv"].get("sdnn_ms"),
                     "hrv_rmssd_ms": analysis["hrv"].get("rmssd_ms"), "edge_inference_ms": inference_ms,
                     "end_to_end_latency_ms": latency, "r_peaks": analysis["r_peaks"]}
